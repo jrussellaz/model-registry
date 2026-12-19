@@ -5,6 +5,7 @@ Sources (public, no key required):
   - models.dev api.json        primary: identity, pricing, capabilities, limits
   - OpenRouter /api/v1/models   pricing/context cross-check
   - LiteLLM model cost map     pricing/capability cross-check
+  - LMArena leaderboard dataset (CC-BY-4.0)  capability scores, attributed
 
 Artificial Analysis is intentionally NOT fetched here. Its free-tier data
 requires attribution and redistribution in a data feed is covered by its
@@ -18,6 +19,8 @@ their absence is recorded in the output, never fatal.
 """
 
 import argparse
+import re
+import urllib.parse
 import hashlib
 import json
 import statistics
@@ -27,7 +30,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 
 SOURCES = {
     "models_dev": {
@@ -39,6 +42,11 @@ SOURCES = {
         "url": "https://openrouter.ai/api/v1/models",
         "required": False,
         "license": "Public catalog API. Pricing/context cross-check only.",
+    },
+    "lmarena": {
+        "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "required": False,
+        "license": "CC-BY-4.0. Capability scores adapted from LMArena / Arena leaderboard dataset; see DATA_LICENSE.md for attribution and changes.",
     },
     "litellm": {
         "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
@@ -88,6 +96,124 @@ def cost_tier(blended_per_1m):
     if blended_per_1m < 25:
         return "high"
     return "very-high"
+
+
+ARENA_SUBSETS = [
+    # (config, categories kept, score field, ci fields, count field)
+    ("agent_capability", {"overall"}, "index_score", ("index_score_ci_lower", "index_score_ci_upper"), "session_count"),
+    ("text_style_control", {"overall", "coding"}, "rating", ("rating_lower", "rating_upper"), "vote_count"),
+    ("webdev", {"overall"}, "rating", ("rating_lower", "rating_upper"), "vote_count"),
+]
+
+ORG_ALIASES = {
+    "google": {"google"},
+    "anthropic": {"anthropic"},
+    "openai": {"openai"},
+    "xai": {"xai", "x-ai"},
+    "meta": {"meta", "meta-llama"},
+    "deepseek": {"deepseek"},
+    "moonshot": {"moonshotai", "moonshot"},
+    "alibaba": {"alibaba", "qwen"},
+    "zhipu": {"zhipuai", "z-ai", "zhipu"},
+    "mistral": {"mistralai", "mistral"},
+}
+
+
+def compact(value):
+    return re.sub(r"[^a-z0-9]+", "", str(value).lower())
+
+
+def split_effort(model_name):
+    m = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", str(model_name))
+    if m and m.group(2).strip().lower() in {"low", "medium", "high", "xhigh", "max", "minimal", "none", "thinking", "no thinking"}:
+        return m.group(1).strip(), m.group(2).strip().lower()
+    return str(model_name).strip(), None
+
+
+def fetch_lmarena():
+    rows = []
+    for config, categories, score_field, ci_fields, count_field in ARENA_SUBSETS:
+        offset = 0
+        while True:
+            where = " OR ".join(f'"category"=\'{c}\'' for c in sorted(categories))
+            query = urllib.parse.urlencode({
+                "dataset": "lmarena-ai/leaderboard-dataset",
+                "config": config,
+                "split": "latest",
+                "where": where,
+                "offset": offset,
+                "length": 100,
+            })
+            page = fetch_json(f"https://datasets-server.huggingface.co/filter?{query}", timeout=120)
+            page_rows = [entry["row"] for entry in page.get("rows", [])]
+            for row in page_rows:
+                if row.get("category") not in categories:
+                    continue
+                name, effort = split_effort(row.get("model_name", ""))
+                rows.append({
+                    "subset": config,
+                    "category": row.get("category"),
+                    "modelName": name,
+                    "arenaModelName": row.get("model_name"),
+                    "organization": row.get("organization"),
+                    "effort": effort,
+                    "score": row.get(score_field),
+                    "scoreLower": row.get(ci_fields[0]),
+                    "scoreUpper": row.get(ci_fields[1]),
+                    "count": row.get(count_field),
+                    "rank": row.get("rank"),
+                    "publishDate": row.get("leaderboard_publish_date"),
+                })
+            offset += len(page_rows)
+            if not page_rows or offset >= page.get("num_rows_total", 0):
+                break
+    if len(rows) < 50:
+        raise ValueError(f"only {len(rows)} LMArena rows fetched")
+    return rows
+
+
+def attach_arena(models, arena_rows):
+    """Match Arena display names to canonical models; ambiguous matches are skipped."""
+    index = defaultdict(set)
+    by_id = {}
+    for model in models:
+        by_id[model["id"]] = model
+        index[compact(model["name"])].add(model["id"])
+        index[compact(model["id"].split("/", 1)[-1])].add(model["id"])
+    matched = 0
+    for row in arena_rows or []:
+        candidates = index.get(compact(row["modelName"]), set())
+        org = str(row.get("organization") or "").lower()
+        allowed = ORG_ALIASES.get(org)
+        if allowed:
+            narrowed = {c for c in candidates if c.split("/", 1)[0].lower() in allowed}
+            if narrowed:
+                candidates = narrowed
+        if len(candidates) != 1:
+            continue
+        model = by_id[next(iter(candidates))]
+        arena = model.setdefault("arena", {"source": "lmarena", "license": "CC-BY-4.0", "scores": []})
+        arena["scores"].append(row)
+        matched += 1
+    # Capability tier from agent_capability overall percentile across matched models.
+    agent_scores = []
+    for model in models:
+        scores = [s for s in model.get("arena", {}).get("scores", [])
+                  if s["subset"] == "agent_capability" and s["category"] == "overall" and isinstance(s["score"], (int, float))]
+        if scores:
+            best = max(scores, key=lambda s: s["score"])
+            model["_agent_best"] = best
+            agent_scores.append(best["score"])
+    agent_scores.sort()
+    for model in models:
+        best = model.pop("_agent_best", None)
+        if best and agent_scores:
+            pct = sum(1 for v in agent_scores if v <= best["score"]) / len(agent_scores)
+            tier = "frontier" if pct >= 0.9 else "high" if pct >= 0.7 else "medium" if pct >= 0.4 else "low"
+            model["fit"]["capabilityTier"] = tier
+            model["fit"]["capabilitySource"] = "lmarena agent_capability overall (CC-BY-4.0)"
+            model["fit"]["capabilityPercentile"] = round(pct, 3)
+    return matched
 
 
 def build_models(models_dev, openrouter, litellm):
@@ -207,9 +333,8 @@ def build_models(models_dev, openrouter, litellm):
             "modalities": {"input": input_modalities, "output": output_modalities},
             "fit": {
                 "costTier": cost_tier(blended),
-                # Capability tier needs benchmark data. Artificial Analysis
-                # enrichment is per-consumer until redistribution licensing
-                # is settled, so this stays null rather than guessed.
+                # Filled from LMArena agent_capability when matched;
+                # otherwise null rather than guessed.
                 "capabilityTier": None,
                 "capabilitySource": None,
             },
@@ -247,6 +372,8 @@ def main(argv=None):
         try:
             if args.source_dir:
                 payloads[name] = json.loads((Path(args.source_dir) / f"{name}.json").read_text())
+            elif name == "lmarena":
+                payloads[name] = fetch_lmarena()
             else:
                 payloads[name] = fetch_json(spec["url"])
             source_status[name] = {"url": spec["url"], "status": "ok", "fetchedAt": fetched_at, "license": spec["license"]}
@@ -257,6 +384,10 @@ def main(argv=None):
                 return 1
 
     models = build_models(payloads["models_dev"], payloads.get("openrouter"), payloads.get("litellm"))
+    arena_matched = attach_arena(models, payloads.get("lmarena"))
+    if "lmarena" in source_status and source_status["lmarena"]["status"] == "ok":
+        source_status["lmarena"]["rowsFetched"] = len(payloads.get("lmarena") or [])
+        source_status["lmarena"]["rowsMatched"] = arena_matched
     validate(models)
 
     registry = {
@@ -266,7 +397,8 @@ def main(argv=None):
         "sources": source_status,
         "notes": [
             "Pricing is USD per 1M tokens, median across providers in models.dev.",
-            "capabilityTier is null until a licensed benchmark source is added; consumers must not guess fit for unknown capability.",
+            "Capability scores adapted from LMArena / Arena leaderboard dataset (lmarena-ai/leaderboard-dataset) under CC-BY-4.0; changes: latest split only, selected subsets/categories, model names matched to canonical ids, effort parsed from display names, capability tier derived from agent_capability percentile. See DATA_LICENSE.md.",
+            "capabilityTier is null for models with no matched LMArena agent score; consumers must not guess fit for unknown capability.",
             "Local owner overrides in consumers always win over registry values.",
         ],
         "models": models,

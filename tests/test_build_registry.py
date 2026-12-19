@@ -80,8 +80,24 @@ def test_validate_refuses_tiny_registry():
     raise AssertionError("validate should refuse a tiny registry")
 
 
+
+
+def test_attach_arena():
+    from build_registry import attach_arena, split_effort
+    assert split_effort("Claude Opus 5.5 (Max)") == ("Claude Opus 5.5", "max")
+    models = build_models(MODELS_DEV, OPENROUTER, LITELLM)
+    rows = [{"subset": "agent_capability", "category": "overall",
+             "modelName": "Claude Opus 5.5", "arenaModelName": "Claude Opus 5.5 (Max)",
+             "organization": "anthropic", "effort": "max", "score": 1377.6,
+             "scoreLower": 1351.0, "scoreUpper": 1404.2, "count": 10085,
+             "rank": 3, "publishDate": "2026-12-18"}]
+    assert attach_arena(models, rows) == 1
+    assert models[0]["fit"]["capabilityTier"] == "frontier"
+    assert models[0]["arena"]["license"] == "CC-BY-4.0"
+
 if __name__ == "__main__":
     test_dedupes_by_canonical_id()
     test_cost_tiers()
     test_validate_refuses_tiny_registry()
+    test_attach_arena()
     print("all tests passed")

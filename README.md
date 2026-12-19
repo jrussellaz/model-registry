@@ -18,10 +18,10 @@ Consumer rules:
 2. Validate `schemaVersion` and the SHA-256 checksum before trusting a refresh.
 3. Keep working offline on the last good copy. Show staleness from `generatedAt`.
 4. Local owner overrides always win over registry values.
-5. `fit.capabilityTier` is `null` until a licensed benchmark source is added.
-   Do not guess capability fit for a model whose tier is null.
+5. `fit.capabilityTier` comes from LMArena agent scores where matched and
+   is `null` otherwise. Do not guess capability fit for a null tier.
 
-## Schema (version 1.0)
+## Schema (version 1.1)
 
 Top level: `schemaVersion`, `generatedAt`, `modelCount`, `sources`
 (per-source URL, status, fetched-at, license note), `notes`, `models`.
@@ -32,8 +32,11 @@ Each model: canonical `id` (for example `anthropic/claude-opus-5-5`),
 minimum across providers, plus blended 75/25 median), `limits`
 (max context and output), `capabilities` (reasoning, tool call,
 structured output, attachment, effort values), `modalities`,
-`fit` (`costTier` derived from blended price; `capabilityTier` null for
-now), `crossChecks` (OpenRouter and LiteLLM pricing where matched), and
+`fit` (`costTier` derived from blended price; `capabilityTier` and
+`capabilityPercentile` derived from LMArena agent scores where matched,
+null otherwise), `arena` (matched LMArena scores by subset, category, and
+effort, with confidence bounds, counts, rank, and publish date),
+`crossChecks` (OpenRouter and LiteLLM pricing where matched), and
 `provenance`.
 
 Breaking schema changes ship as a new `schemaVersion`, never as a silent
@@ -47,10 +50,15 @@ format change under existing consumers.
 - **OpenRouter** (`https://openrouter.ai/api/v1/models`) is a pricing and
   context cross-check.
 - **LiteLLM cost map** is a pricing cross-check.
-- **Artificial Analysis** is intentionally not included yet. Its free-tier
+- **LMArena / Arena leaderboard dataset**
+  (`lmarena-ai/leaderboard-dataset` on Hugging Face) supplies capability
+  scores under CC-BY-4.0, with attribution and change notes in
+  DATA_LICENSE.md. Only the latest split and the agent_capability,
+  text_style_control (overall, coding), and webdev subsets are used.
+- **Artificial Analysis** is intentionally not included. Its free-tier
   data requires attribution and redistribution in a data feed is covered by
-  its commercial license, so capability scores stay a per-consumer
-  enrichment behind the consumer's own API key until licensing is settled.
+  its commercial license, so AA enrichment stays per-consumer behind the
+  consumer's own API key.
 
 ## Build
 
@@ -66,5 +74,6 @@ provider breaks this repo's build, never a consumer.
 
 ## License
 
-Builder code and registry schema: MIT. Model data belongs to its sources;
-see per-source notes above and in `registry.json`.
+Builder code and registry schema: MIT. LMArena capability data: CC-BY-4.0,
+see DATA_LICENSE.md. Other model data belongs to its sources; see
+per-source notes above and in `registry.json`.

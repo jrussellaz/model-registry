@@ -1,0 +1,33 @@
+name: Build model registry
+
+on:
+  schedule:
+    - cron: "17 14 * * *" # daily, 14:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: python3 tests/test_build_registry.py
+      - name: Build registry
+        run: python3 src/build_registry.py --out registry.json
+      - name: Commit if changed
+        run: |
+          git config user.name "model-registry-bot"
+          git config user.email "actions@github.com"
+          git add registry.json registry.json.sha256
+          if git diff --cached --quiet; then
+            echo "registry unchanged"
+          else
+            git commit -m "Update model registry $(date -u +%F)"
+            git push
+          fi

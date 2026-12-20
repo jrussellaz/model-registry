@@ -30,7 +30,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-SCHEMA_VERSION = "1.1"
+SCHEMA_VERSION = "1.2"
 
 SOURCES = {
     "models_dev": {
@@ -337,6 +337,9 @@ def build_models(models_dev, openrouter, litellm):
                 # otherwise null rather than guessed.
                 "capabilityTier": None,
                 "capabilitySource": None,
+                # True only when a curated promotion (promotions.json)
+                # names a free offer; median pricing alone never sets it.
+                "hasFreeTier": False,
             },
             "crossChecks": cross_checks,
             "provenance": {
@@ -346,6 +349,40 @@ def build_models(models_dev, openrouter, litellm):
             },
         })
     return models
+
+
+def attach_promotions(models, promotions, today=None):
+    """Attach curated free-tier/promotion notes from promotions.json.
+
+    Median pricing hides free offers from a single provider, so a picker
+    reading only pricing sees a cheap model instead of a free one. Entries
+    are owner-curated, dated, and dropped once expired. Capability tiers
+    are never touched: a free model with no arena score stays unknown.
+    Returns the number of promotions attached.
+    """
+    today = today or datetime.now(timezone.utc).date().isoformat()
+    by_id = {m["id"]: m for m in models}
+    attached = 0
+    for promo in promotions or []:
+        model_id = promo.get("modelId")
+        if not model_id or not promo.get("provider") or not promo.get("note"):
+            raise ValueError(f"promotion missing modelId/provider/note: {promo!r:.200}")
+        if promo.get("expiresAt") and promo["expiresAt"] < today:
+            continue
+        model = by_id.get(model_id)
+        if model is None:
+            continue
+        model.setdefault("promotions", []).append({
+            "provider": promo["provider"],
+            "kind": promo.get("kind") or "promotion",
+            "note": promo["note"],
+            "observedAt": promo.get("observedAt"),
+            "expiresAt": promo.get("expiresAt"),
+            "source": promo.get("source"),
+        })
+        model["fit"]["hasFreeTier"] = True
+        attached += 1
+    return attached
 
 
 def validate(models):
@@ -385,6 +422,11 @@ def main(argv=None):
 
     models = build_models(payloads["models_dev"], payloads.get("openrouter"), payloads.get("litellm"))
     arena_matched = attach_arena(models, payloads.get("lmarena"))
+    promotions_path = Path(__file__).resolve().parent.parent / "promotions.json"
+    promotions = []
+    if promotions_path.exists():
+        promotions = json.loads(promotions_path.read_text()).get("promotions") or []
+    promotions_attached = attach_promotions(models, promotions)
     if "lmarena" in source_status and source_status["lmarena"]["status"] == "ok":
         source_status["lmarena"]["rowsFetched"] = len(payloads.get("lmarena") or [])
         source_status["lmarena"]["rowsMatched"] = arena_matched
@@ -400,6 +442,7 @@ def main(argv=None):
             "Capability scores adapted from LMArena / Arena leaderboard dataset (lmarena-ai/leaderboard-dataset) under CC-BY-4.0; changes: latest split only, selected subsets/categories, model names matched to canonical ids, effort parsed from display names, capability tier derived from agent_capability percentile. See DATA_LICENSE.md.",
             "capabilityTier is null for models with no matched LMArena agent score; consumers must not guess fit for unknown capability.",
             "Local owner overrides in consumers always win over registry values.",
+            "promotions are owner-curated free-tier/promotion notes (promotions.json) with observed dates; median pricing does not reflect them and terms can change or expire. fit.hasFreeTier is true only where a promotion names a free offer.",
         ],
         "models": models,
     }
@@ -409,7 +452,7 @@ def main(argv=None):
     out.write_text(text)
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
     Path(str(out) + ".sha256").write_text(f"{digest}  {out.name}\n")
-    print(f"wrote {out} with {len(models)} models, sha256 {digest}")
+    print(f"wrote {out} with {len(models)} models, {promotions_attached} promotions, sha256 {digest}")
     return 0
 
 

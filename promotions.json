@@ -1,0 +1,13 @@
+{
+ "promotions": [
+  {
+   "modelId": "deepseek/deepseek-v4.1-flash-1214",
+   "provider": "opencode",
+   "kind": "free-tier",
+   "note": "Free via OpenCode (owner-logged Dec 19, 2026). Median pricing across providers does not reflect this offer; check OpenCode for current terms and limits before relying on it.",
+   "observedAt": "2026-12-19",
+   "expiresAt": null,
+   "source": "owner observation"
+  }
+ ]
+}

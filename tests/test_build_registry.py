@@ -95,9 +95,33 @@ def test_attach_arena():
     assert models[0]["fit"]["capabilityTier"] == "frontier"
     assert models[0]["arena"]["license"] == "CC-BY-4.0"
 
+def test_attach_promotions():
+    from build_registry import attach_promotions
+    models = build_models(MODELS_DEV, OPENROUTER, LITELLM)
+    assert models[0]["fit"]["hasFreeTier"] is False
+    promos = [
+        {"modelId": "anthropic/claude-opus-5-5", "provider": "opencode",
+         "kind": "free-tier", "note": "Free via OpenCode.",
+         "observedAt": "2026-12-19", "expiresAt": None, "source": "owner observation"},
+        {"modelId": "anthropic/claude-opus-5-5", "provider": "gone",
+         "kind": "free-tier", "note": "Expired offer.",
+         "observedAt": "2026-01-01", "expiresAt": "2026-06-01", "source": "owner observation"},
+        {"modelId": "nope/missing", "provider": "opencode",
+         "kind": "free-tier", "note": "Unknown model.",
+         "observedAt": "2026-12-19", "expiresAt": None, "source": "owner observation"},
+    ]
+    assert attach_promotions(models, promos, today="2026-12-19") == 1
+    assert models[0]["fit"]["hasFreeTier"] is True
+    assert len(models[0]["promotions"]) == 1
+    assert models[0]["promotions"][0]["provider"] == "opencode"
+    # A free offer never invents a capability tier.
+    assert models[0]["fit"]["capabilityTier"] is None
+
+
 if __name__ == "__main__":
     test_dedupes_by_canonical_id()
     test_cost_tiers()
     test_validate_refuses_tiny_registry()
     test_attach_arena()
+    test_attach_promotions()
     print("all tests passed")

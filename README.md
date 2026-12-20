@@ -20,8 +20,11 @@ Consumer rules:
 4. Local owner overrides always win over registry values.
 5. `fit.capabilityTier` comes from LMArena agent scores where matched and
    is `null` otherwise. Do not guess capability fit for a null tier.
+6. `promotions` are owner-curated free-tier/promotion notes with observed
+   dates. Median pricing does not reflect them; terms can change or
+   expire, so check the provider before relying on an offer.
 
-## Schema (version 1.1)
+## Schema (version 1.2)
 
 Top level: `schemaVersion`, `generatedAt`, `modelCount`, `sources`
 (per-source URL, status, fetched-at, license note), `notes`, `models`.
@@ -34,7 +37,10 @@ minimum across providers, plus blended 75/25 median), `limits`
 structured output, attachment, effort values), `modalities`,
 `fit` (`costTier` derived from blended price; `capabilityTier` and
 `capabilityPercentile` derived from LMArena agent scores where matched,
-null otherwise), `arena` (matched LMArena scores by subset, category, and
+null otherwise; `hasFreeTier` true only where a curated promotion names
+a free offer), `promotions` (owner-curated free-tier/promotion notes
+from `promotions.json`, each with provider, note, observed date, and
+expiry where known; expired entries are dropped at build time), `arena` (matched LMArena scores by subset, category, and
 effort, with confidence bounds, counts, rank, and publish date),
 `crossChecks` (OpenRouter and LiteLLM pricing where matched), and
 `provenance`.
@@ -55,6 +61,9 @@ format change under existing consumers.
   scores under CC-BY-4.0, with attribution and change notes in
   DATA_LICENSE.md. Only the latest split and the agent_capability,
   text_style_control (overall, coding), and webdev subsets are used.
+- **promotions.json** is owner-curated: free tiers and promotions that
+  median pricing hides, each dated and dropped once expired. It never
+  sets a capability tier.
 - **Artificial Analysis** is intentionally not included. Its free-tier
   data requires attribution and redistribution in a data feed is covered by
   its commercial license, so AA enrichment stays per-consumer behind the

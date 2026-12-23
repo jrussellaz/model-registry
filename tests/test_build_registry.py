@@ -118,10 +118,43 @@ def test_attach_promotions():
     assert models[0]["fit"]["capabilityTier"] is None
 
 
+def test_failed_source_keeps_last_good_data():
+    import tempfile
+    from build_registry import main
+    many = {"anthropic": {"name": "Anthropic", "models": {
+        f"m-{i}": {"name": f"Model {i}", "canonical_model_id": f"anthropic/m-{i}"} for i in range(120)}}}
+    row = {"subset": "agent_capability", "category": "overall", "modelName": "Model 1",
+           "organization": "anthropic", "score": 1300.0}
+    router = {"data": [{"id": "anthropic/m-1", "pricing": {"prompt": "0.000001", "completion": "0.000002"}}]}
+    with tempfile.TemporaryDirectory() as tmp:
+        src, out = Path(tmp), Path(tmp) / "registry.json"
+        def put(name, data):
+            (src / f"{name}.json").write_text(json.dumps(data), encoding="utf-8")
+        def build():
+            assert main(["--out", str(out), "--source-dir", tmp]) == 0
+            return json.loads(out.read_text(encoding="utf-8"))
+        for name, data in [("models_dev", many), ("openrouter", router), ("litellm", {}), ("lmarena", [row])]:
+            put(name, data)
+        first = build()
+        (src / "lmarena.json").unlink()
+        (src / "openrouter.json").unlink()
+        build()
+        third = build()  # repeated failures keep the original fetch date
+        model = next(m for m in third["models"] if m["id"] == "anthropic/m-1")
+        assert model["fit"]["capabilityTier"]
+        assert model["crossChecks"]["openrouter"]["inputPer1M"] == 1
+        for name in ("lmarena", "openrouter"):
+            status = third["sources"][name]
+            assert status["status"] == "stale" and status["lastError"]
+            assert status["fetchedAt"] == first["sources"][name]["fetchedAt"]
+        assert b"\r" not in out.read_bytes()
+
+
 if __name__ == "__main__":
     test_dedupes_by_canonical_id()
     test_cost_tiers()
     test_validate_refuses_tiny_registry()
     test_attach_arena()
     test_attach_promotions()
+    test_failed_source_keeps_last_good_data()
     print("all tests passed")

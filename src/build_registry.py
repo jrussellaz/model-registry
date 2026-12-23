@@ -14,8 +14,9 @@ consumer's own API key until licensing is settled.
 
 Failure rule: if the primary source cannot be fetched or validated, the
 builder exits nonzero and leaves any existing registry.json untouched, so
-consumers keep the last good snapshot. Cross-check sources are optional:
-their absence is recorded in the output, never fatal.
+consumers keep the last good snapshot. If an optional source fails, its last
+good data is carried forward from the previous registry and its status is
+marked stale with the date that data was fetched.
 """
 
 import argparse
@@ -385,6 +386,29 @@ def attach_promotions(models, promotions, today=None):
     return attached
 
 
+def carry_forward(name, models, previous, status):
+    """Reuse a failed optional source's data from the previous registry, marked stale."""
+    old = {m["id"]: m for m in previous.get("models", [])}
+    if name == "lmarena":
+        rows = [row for m in old.values() for row in m.get("arena", {}).get("scores", [])]
+        kept = attach_arena(models, rows) if rows else 0
+    else:
+        kept = 0
+        for model in models:
+            value = old.get(model["id"], {}).get("crossChecks", {}).get(name)
+            if value:
+                model["crossChecks"][name] = value
+                kept += 1
+    if not kept:
+        return
+    before = previous.get("sources", {}).get(name, {})
+    status["lastError"] = status["status"].removeprefix("error: ")
+    status["lastAttemptAt"] = status["fetchedAt"]
+    status["fetchedAt"] = before.get("fetchedAt") or previous.get("generatedAt")
+    status["status"] = "stale"
+    status["rowsCarried"] = kept
+
+
 def validate(models):
     if len(models) < 100:
         raise ValueError(f"only {len(models)} models built; refusing to publish")
@@ -400,7 +424,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="registry.json")
     parser.add_argument("--source-dir", help="Read source JSON files from this directory instead of fetching (for tests).")
+    parser.add_argument("--previous", help="Registry to carry failed sources forward from (default: --out).")
     args = parser.parse_args(argv)
+    previous_path = Path(args.previous or args.out)
+    previous = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path.exists() else {}
 
     fetched_at = datetime.now(timezone.utc).isoformat()
     source_status = {}
@@ -408,7 +435,7 @@ def main(argv=None):
     for name, spec in SOURCES.items():
         try:
             if args.source_dir:
-                payloads[name] = json.loads((Path(args.source_dir) / f"{name}.json").read_text())
+                payloads[name] = json.loads((Path(args.source_dir) / f"{name}.json").read_text(encoding="utf-8"))
             elif name == "lmarena":
                 payloads[name] = fetch_lmarena()
             else:
@@ -422,10 +449,15 @@ def main(argv=None):
 
     models = build_models(payloads["models_dev"], payloads.get("openrouter"), payloads.get("litellm"))
     arena_matched = attach_arena(models, payloads.get("lmarena"))
+    if arena_matched == 0 and source_status["lmarena"]["status"] == "ok":
+        source_status["lmarena"]["status"] = "error: no rows matched any model"
+    for name, status in source_status.items():
+        if status["status"] != "ok" and not SOURCES[name]["required"]:
+            carry_forward(name, models, previous, status)
     promotions_path = Path(__file__).resolve().parent.parent / "promotions.json"
     promotions = []
     if promotions_path.exists():
-        promotions = json.loads(promotions_path.read_text()).get("promotions") or []
+        promotions = json.loads(promotions_path.read_text(encoding="utf-8")).get("promotions") or []
     promotions_attached = attach_promotions(models, promotions)
     if "lmarena" in source_status and source_status["lmarena"]["status"] == "ok":
         source_status["lmarena"]["rowsFetched"] = len(payloads.get("lmarena") or [])
@@ -449,9 +481,9 @@ def main(argv=None):
 
     out = Path(args.out)
     text = json.dumps(registry, indent=1, sort_keys=False) + "\n"
-    out.write_text(text)
+    out.write_text(text, encoding="utf-8", newline="\n")
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
-    Path(str(out) + ".sha256").write_text(f"{digest}  {out.name}\n")
+    Path(str(out) + ".sha256").write_text(f"{digest}  {out.name}\n", encoding="utf-8", newline="\n")
     print(f"wrote {out} with {len(models)} models, {promotions_attached} promotions, sha256 {digest}")
     return 0
 

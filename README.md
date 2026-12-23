@@ -79,7 +79,10 @@ python3 tests/test_build_registry.py
 A GitHub Actions workflow rebuilds and commits `registry.json` daily.
 If the primary source fails or validation refuses the output, the build
 exits nonzero and the last good snapshot stays published. A broken
-provider breaks this repo's build, never a consumer.
+provider breaks this repo's build, never a consumer. If an optional source
+fails, its data is carried forward from the previous registry and
+`sources.<name>.status` reads `stale`, with `fetchedAt` for the data and
+`lastError` for the failure.
 
 ## License
 

@@ -1,8 +1,6 @@
 name: Build model registry
 
 on:
-  schedule:
-    - cron: "17 14 * * *" # daily, 14:17 UTC
   workflow_dispatch:
 
 permissions:

@@ -1,33 +1,32 @@
 {
  "schemaVersion": "1.2",
- "generatedAt": "2026-12-31T14:37:29.826741+00:00",
- "modelCount": 1746,
+ "generatedAt": "2027-01-01T14:37:20.488981+00:00",
+ "modelCount": 1747,
  "sources": {
   "models_dev": {
    "url": "https://models.dev/api.json",
    "status": "ok",
-   "fetchedAt": "2026-12-31T14:37:29.826741+00:00",
+   "fetchedAt": "2027-01-01T14:37:20.488981+00:00",
    "license": "Open-source dataset (models.dev). Attribution in README."
   },
   "openrouter": {
    "url": "https://openrouter.ai/api/v1/models",
    "status": "ok",
-   "fetchedAt": "2026-12-31T14:37:29.826741+00:00",
+   "fetchedAt": "2027-01-01T14:37:20.488981+00:00",
    "license": "Public catalog API. Pricing/context cross-check only."
   },
   "lmarena": {
    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-   "status": "stale",
-   "fetchedAt": "2026-12-30T14:37:35.616419+00:00",
+   "status": "ok",
+   "fetchedAt": "2027-01-01T14:37:20.488981+00:00",
    "license": "CC-BY-4.0. Capability scores adapted from LMArena / Arena leaderboard dataset; see DATA_LICENSE.md for attribution and changes.",
-   "lastError": "The read operation timed out",
-   "lastAttemptAt": "2026-12-31T14:37:29.826741+00:00",
-   "rowsCarried": 588
+   "rowsFetched": 1130,
+   "rowsMatched": 593
   },
   "litellm": {
    "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
    "status": "ok",
-   "fetchedAt": "2026-12-31T14:37:29.826741+00:00",
+   "fetchedAt": "2027-01-01T14:37:20.488981+00:00",
    "license": "Open-source cost map (LiteLLM). Pricing cross-check only."
   }
  },
@@ -1125,7 +1124,7 @@
   },
   {
    "id": "aion-labs/aion-rp-llama-3.1-8b",
-   "name": "AionLabs: Aion-RP 1.0 (8B)",
+   "name": "Llama 3.1 8b (uncensored)",
    "family": "aion-rp",
    "description": "Open Llama instruction model for multilingual chat, reasoning, and coding",
    "releaseDate": "2025-02-04",
@@ -1190,7 +1189,7 @@
   },
   {
    "id": "aisingapore/gemma-sea-lion-v4-27b-it",
-   "name": "Gemma Sea Lion V4 27B It",
+   "name": "Gemma SEA-LION v4 27B",
    "family": "sea-lion",
    "description": "Gemma 3 27B tuned by AI Singapore for Southeast Asian languages and instruction following",
    "releaseDate": "2025-09-23",
@@ -1221,7 +1220,7 @@
    "capabilities": {
     "reasoning": false,
     "toolCall": false,
-    "structuredOutput": false,
+    "structuredOutput": true,
     "attachment": false,
     "effortValues": []
    },
@@ -1871,13 +1870,74 @@
    }
   },
   {
-   "id": "aleph-alpha/kolibri-1",
-   "name": "Kolibri 1",
+   "id": "aleph-alpha/bienenelfe-1.1",
+   "name": "Bienenelfe 1.1",
    "family": "kolibri",
-   "description": "Aleph Alpha's German and English mixture-of-experts reasoning model (78B total, 3.46B active) for chat, RAG and agents",
+   "description": "Aleph Alpha's German and English mixture-of-experts reasoning model (75B total, 3.44B active) with sparse attention for chat, RAG and agents",
+   "releaseDate": "2026-11-23",
+   "lastUpdated": "2026-11-23",
+   "status": null,
+   "openWeights": true,
+   "providerCount": 1,
+   "providers": [
+    "cortecs"
+   ],
+   "pricing": {
+    "currency": "USD",
+    "per": "1M tokens",
+    "inputMedian": 0.161,
+    "outputMedian": 0.589,
+    "inputMin": 0.161,
+    "outputMin": 0.589,
+    "cacheReadMedian": 0.08,
+    "cacheWriteMedian": null,
+    "blendedMedian": 0.268
+   },
+   "limits": {
+    "contextMax": 262144,
+    "outputMax": 81920
+   },
+   "capabilities": {
+    "reasoning": true,
+    "toolCall": true,
+    "structuredOutput": true,
+    "attachment": false,
+    "effortValues": [
+     "high",
+     "low",
+     "medium",
+     "none"
+    ]
+   },
+   "modalities": {
+    "input": [
+     "text"
+    ],
+    "output": [
+     "text"
+    ]
+   },
+   "fit": {
+    "costTier": "very-low",
+    "capabilityTier": null,
+    "capabilitySource": null,
+    "hasFreeTier": false
+   },
+   "crossChecks": {},
+   "provenance": {
+    "identity": "models_dev",
+    "pricing": "models_dev median across providers",
+    "capabilities": "models_dev"
+   }
+  },
+  {
+   "id": "aleph-alpha/kolibri-1",
+   "name": "kolibri-1",
+   "family": "kolibri",
+   "description": "Kolibri-1 is Aleph Alpha\u2019s open-weight English-German MoE language model, designed for enterprise use with efficient inference and advanced reasoning.",
    "releaseDate": "2026-10-03",
    "lastUpdated": "2026-10-03",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 8,
    "providers": [
@@ -3792,7 +3852,7 @@
    "capabilities": {
     "reasoning": false,
     "toolCall": false,
-    "structuredOutput": true,
+    "structuredOutput": false,
     "attachment": true,
     "effortValues": []
    },
@@ -4689,7 +4749,7 @@
   },
   {
    "id": "alibaba/qwen2.5-7b-instruct",
-   "name": "Qwen/Qwen2.5-7B-Instruct",
+   "name": "Qwen2.5 7B Instruct",
    "family": "qwen",
    "description": "Qwen instruction model for multilingual chat, reasoning, and tool use",
    "releaseDate": "2024-09-19",
@@ -4902,18 +4962,17 @@
    "id": "alibaba/qwen3-14b",
    "name": "Qwen3 14B",
    "family": "qwen",
-   "description": "Dense 14B Qwen3 model with switchable thinking for chat, reasoning, and tool use",
+   "description": "Qwen instruction model for multilingual chat, reasoning, and tool use",
    "releaseDate": "2025-04-28",
    "lastUpdated": "2025-04-28",
    "status": null,
    "openWeights": true,
-   "providerCount": 9,
+   "providerCount": 8,
    "providers": [
     "concentrate",
     "deepinfra",
     "huggingface",
     "kilo",
-    "llmgateway",
     "nano-gpt",
     "openrouter",
     "trustedrouter",
@@ -4924,8 +4983,8 @@
     "per": "1M tokens",
     "inputMedian": 0.12,
     "outputMedian": 0.24,
-    "inputMin": 0.0608,
-    "outputMin": 0.1824,
+    "inputMin": 0.07385,
+    "outputMin": 0.24,
     "cacheReadMedian": 0.04,
     "cacheWriteMedian": null,
     "blendedMedian": 0.15
@@ -4968,7 +5027,7 @@
   },
   {
    "id": "alibaba/qwen3-235b-a22b",
-   "name": "Qwen3-235B-A22B",
+   "name": "Qwen3 235B A22B",
    "family": "qwen",
    "description": "Large open Qwen MoE for multilingual reasoning, coding, and tool use",
    "releaseDate": "2025-04-28",
@@ -5062,11 +5121,11 @@
   },
   {
    "id": "alibaba/qwen3-235b-a22b-instruct-2507",
-   "name": "Qwen3 235B-A22B Instruct 2507",
+   "name": "Qwen3 235B A22B Instruct 2507",
    "family": "qwen",
    "description": "Updated large open Qwen3 MoE instruct model for multilingual chat, coding, and tool use",
    "releaseDate": "2025-07-21",
-   "lastUpdated": "2025-09-18",
+   "lastUpdated": "2025-07-21",
    "status": null,
    "openWeights": true,
    "providerCount": 23,
@@ -5175,9 +5234,9 @@
   },
   {
    "id": "alibaba/qwen3-235b-a22b-thinking-2507",
-   "name": "Qwen3 235B A22B Thinking",
+   "name": "Qwen3 235B A22B Thinking 2507",
    "family": "qwen",
-   "description": "Updated large open Qwen3 MoE thinking model for reasoning, math, coding, and tool use",
+   "description": "Qwen reasoning model for deliberate problem solving, math, and coding",
    "releaseDate": "2025-07-25",
    "lastUpdated": "2025-07-25",
    "status": null,
@@ -5270,12 +5329,12 @@
    "id": "alibaba/qwen3-30b-a3b",
    "name": "Qwen3 30B A3B",
    "family": "qwen",
-   "description": "Sparse MoE Qwen model with 3B active parameters for efficient chat and reasoning",
+   "description": "Qwen instruction model for multilingual chat, reasoning, and tool use",
    "releaseDate": "2025-04-28",
    "lastUpdated": "2025-04-28",
    "status": null,
    "openWeights": true,
-   "providerCount": 16,
+   "providerCount": 14,
    "providers": [
     "302ai",
     "concentrate",
@@ -5284,8 +5343,6 @@
     "huggingface",
     "jiekou",
     "kilo",
-    "llmgateway",
-    "llmgateway-providers",
     "merge-gateway",
     "nano-gpt",
     "openrouter",
@@ -5297,13 +5354,13 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 0.109348,
+    "inputMedian": 0.115,
     "outputMedian": 0.5,
-    "inputMin": 0.076,
-    "outputMin": 0.228,
+    "inputMin": 0.08,
+    "outputMin": 0.29,
     "cacheReadMedian": 0.050113,
     "cacheWriteMedian": null,
-    "blendedMedian": 0.207011
+    "blendedMedian": 0.21125
    },
    "limits": {
     "contextMax": 131072,
@@ -5481,7 +5538,7 @@
   },
   {
    "id": "alibaba/qwen3-32b",
-   "name": "Qwen/Qwen3-32B",
+   "name": "Qwen3 32B",
    "family": "qwen",
    "description": "Qwen instruction model for multilingual chat, reasoning, and tool use",
    "releaseDate": "2025-04-28",
@@ -5594,9 +5651,9 @@
   },
   {
    "id": "alibaba/qwen3-8b",
-   "name": "Qwen/Qwen3-8B",
+   "name": "Qwen3 8B",
    "family": "qwen",
-   "description": "Qwen instruction model for multilingual chat, reasoning, and tool use",
+   "description": "Dense 8B Qwen3 model with switchable thinking for chat, reasoning, and tool use",
    "releaseDate": "2025-04-29",
    "lastUpdated": "2025-04-29",
    "status": null,
@@ -5709,9 +5766,9 @@
   },
   {
    "id": "alibaba/qwen3-coder-30b-a3b-instruct",
-   "name": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "name": "Qwen3-Coder 30B-A3B Instruct",
    "family": "qwen-coder",
-   "description": "Qwen coding model for software agents, repository edits, and code reasoning",
+   "description": "Smaller Qwen coder for efficient local agents and repo-level fixes",
    "releaseDate": "2025-07-31",
    "lastUpdated": "2025-07-31",
    "status": null,
@@ -5778,7 +5835,7 @@
   },
   {
    "id": "alibaba/qwen3-coder-480b-a35b-instruct",
-   "name": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+   "name": "Qwen3 Coder 480B A35B Instruct",
    "family": "qwen-coder",
    "description": "Qwen coding model for software agents, repository edits, and code reasoning",
    "releaseDate": "2025-07-22",
@@ -5974,9 +6031,9 @@
    "id": "alibaba/qwen3-coder-next",
    "name": "Qwen3 Coder Next",
    "family": "qwen-coder",
-   "description": "Open-weight Qwen coding model for agents, repository edits, and multi-turn tool use",
+   "description": "Qwen coding model for software agents, repository edits, and code reasoning",
    "releaseDate": "2026-02-03",
-   "lastUpdated": "2026-02-06",
+   "lastUpdated": "2026-02-03",
    "status": null,
    "openWeights": true,
    "providerCount": 16,
@@ -6102,7 +6159,7 @@
    "id": "alibaba/qwen3-embedding-0.6b",
    "name": "Qwen3 Embedding 0.6B",
    "family": "qwen-embedding",
-   "description": "Embedding model for semantic search, retrieval, clustering, and ranking pipelines",
+   "description": "Compact multilingual text embedding model for retrieval, code search, classification, and clustering",
    "releaseDate": "2025-06-05",
    "lastUpdated": "2025-06-05",
    "status": null,
@@ -6157,9 +6214,9 @@
   },
   {
    "id": "alibaba/qwen3-embedding-4b",
-   "name": "Qwen3-Embedding 4B",
+   "name": "Qwen3 Embedding 4B",
    "family": "qwen-embedding",
-   "description": "Embedding model for semantic search, retrieval, clustering, and ranking pipelines",
+   "description": "Multilingual text embedding model for retrieval, code search, classification, and clustering",
    "releaseDate": "2025-06-05",
    "lastUpdated": "2025-06-05",
    "status": null,
@@ -6345,7 +6402,7 @@
    "description": "Flagship Qwen model for complex reasoning, coding, and agentic workflows",
    "releaseDate": "2025-09-05",
    "lastUpdated": "2025-09-23",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 2,
    "providers": [
@@ -6547,7 +6604,7 @@
    "description": "Efficient Qwen thinking model for local reasoning, math, and coding agents",
    "releaseDate": "2025-09",
    "lastUpdated": "2025-09",
-   "status": null,
+   "status": "deprecated",
    "openWeights": true,
    "providerCount": 4,
    "providers": [
@@ -6751,9 +6808,9 @@
   },
   {
    "id": "alibaba/qwen3-vl-235b-a22b-instruct",
-   "name": "Qwen3 VL 235B A22B Instruct",
+   "name": "Qwen3-VL 235B",
    "family": "qwen-vl",
-   "description": "Qwen vision-language instruct model for visual reasoning, documents, and agent tasks",
+   "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
    "releaseDate": "2025-09-23",
    "lastUpdated": "2025-09-23",
    "status": null,
@@ -6861,7 +6918,7 @@
   },
   {
    "id": "alibaba/qwen3-vl-235b-a22b-thinking",
-   "name": "Qwen3-VL 235B A22B Thinking",
+   "name": "Qwen3 VL 235B A22B Thinking",
    "family": "qwen-vl",
    "description": "Qwen vision-language thinking model for visual reasoning, documents, and agent tasks",
    "releaseDate": "2025-09-23",
@@ -7011,7 +7068,7 @@
   },
   {
    "id": "alibaba/qwen3-vl-30b-a3b-instruct",
-   "name": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+   "name": "Qwen3 VL 30B A3B Instruct",
    "family": "qwen-vl",
    "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
    "releaseDate": "2025-10-04",
@@ -7088,7 +7145,7 @@
    "id": "alibaba/qwen3-vl-8b-instruct",
    "name": "Qwen3 VL 8B Instruct",
    "family": "qwen-vl",
-   "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
+   "description": "Compact open vision-language model for image and video understanding, documents, and visual agents",
    "releaseDate": "2025-10-15",
    "lastUpdated": "2025-10-15",
    "status": null,
@@ -7509,12 +7566,12 @@
     "currency": "USD",
     "per": "1M tokens",
     "inputMedian": 0.26,
-    "outputMedian": 2.4,
+    "outputMedian": 2.11,
     "inputMin": 0.0846,
     "outputMin": 0.6768,
     "cacheReadMedian": 0.05625,
     "cacheWriteMedian": null,
-    "blendedMedian": 0.795
+    "blendedMedian": 0.7225
    },
    "limits": {
     "contextMax": 262144,
@@ -8501,12 +8558,12 @@
     "currency": "USD",
     "per": "1M tokens",
     "inputMedian": 0.32,
-    "outputMedian": 3.04,
+    "outputMedian": 3.115,
     "inputMin": 0,
     "outputMin": 0,
-    "cacheReadMedian": 0.1015,
+    "cacheReadMedian": 0.10965,
     "cacheWriteMedian": 0,
-    "blendedMedian": 1.0
+    "blendedMedian": 1.01875
    },
    "limits": {
     "contextMax": 262144,
@@ -8523,7 +8580,8 @@
      "max",
      "medium",
      "minimal",
-     "none"
+     "none",
+     "xhigh"
     ]
    },
    "modalities": {
@@ -9444,12 +9502,12 @@
   },
   {
    "id": "alibaba/qwen3.8-27b",
-   "name": "Qwen3.8 27B",
+   "name": "Qwen3.8-27B",
    "family": "qwen",
-   "description": "Dense 27B vision-language model for coding, agent tasks, and image and video understanding",
+   "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
    "releaseDate": "2026-08-14",
    "lastUpdated": "2026-08-14",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 77,
    "providers": [
@@ -10231,7 +10289,7 @@
    "id": "alibaba/qwen3.8-max-prime",
    "name": "Qwen 3.8 Max Prime",
    "family": "qwen-max",
-   "description": "Qwen3.8 Max Prime is a higher-throughput variant of Qwen3.8 Max from Alibaba's Qwen team, served as a separate SKU at a higher price point. It accepts text, image, and video...",
+   "description": "High-throughput edition of Qwen3.8 Max for coding, professional work, multimodal understanding, and long-running agent workflows",
    "releaseDate": "2026-09-23",
    "lastUpdated": "2026-09-23",
    "status": null,
@@ -10446,12 +10504,12 @@
     "currency": "USD",
     "per": "1M tokens",
     "inputMedian": 0.06,
-    "outputMedian": 0.36,
+    "outputMedian": 0.359633,
     "inputMin": 0,
     "outputMin": 0,
     "cacheReadMedian": 0.003,
-    "cacheWriteMedian": 0.074962,
-    "blendedMedian": 0.135
+    "cacheWriteMedian": 0.072961,
+    "blendedMedian": 0.134908
    },
    "limits": {
     "contextMax": 1048576,
@@ -10929,7 +10987,7 @@
   },
   {
    "id": "amazon/ergo-1.0",
-   "name": "Ergo 1.0 TEE",
+   "name": "Ergo 1.0",
    "family": "ergo",
    "description": "Open-weights agentic reasoning model for software engineering and long-running professional work",
    "releaseDate": "2026-12-01",
@@ -11030,9 +11088,9 @@
   },
   {
    "id": "amazon/nova-2-lite",
-   "name": "Nova 2 Lite (US)",
+   "name": "Nova 2 Lite",
    "family": "nova-lite",
-   "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
+   "description": "Nova 2 Lite is an advanced multimodal reasoning model that combines efficiency and performance, delivering reliable AI for agentic workflows and enterprise applications.",
    "releaseDate": "2025-12-02",
    "lastUpdated": "2025-12-02",
    "status": null,
@@ -11098,7 +11156,7 @@
   },
   {
    "id": "amazon/nova-2-lite-v1",
-   "name": "Nova 2 Lite",
+   "name": "Amazon Nova 2 Lite",
    "family": "nova-lite",
    "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
    "releaseDate": "2025-12-02",
@@ -11168,11 +11226,45 @@
     "identity": "models_dev",
     "pricing": "models_dev median across providers",
     "capabilities": "models_dev"
+   },
+   "arena": {
+    "source": "lmarena",
+    "license": "CC-BY-4.0",
+    "scores": [
+     {
+      "subset": "text_style_control",
+      "category": "overall",
+      "modelName": "Amazon Nova 2 Lite",
+      "arenaModelName": "Amazon Nova 2 Lite",
+      "organization": "amazon",
+      "effort": null,
+      "score": 1334.5254364995455,
+      "scoreLower": 1328.4184118896064,
+      "scoreUpper": 1340.632461109485,
+      "count": 12306.0,
+      "rank": 264,
+      "publishDate": "2026-12-28"
+     },
+     {
+      "subset": "text_style_control",
+      "category": "coding",
+      "modelName": "Amazon Nova 2 Lite",
+      "arenaModelName": "Amazon Nova 2 Lite",
+      "organization": "amazon",
+      "effort": null,
+      "score": 1392.2474662826519,
+      "scoreLower": 1380.5939133194618,
+      "scoreUpper": 1403.9010192458418,
+      "count": 2563.0,
+      "rank": 238,
+      "publishDate": "2026-12-28"
+     }
+    ]
    }
   },
   {
    "id": "amazon/nova-lite",
-   "name": "Nova Lite (US)",
+   "name": "Nova Lite",
    "family": "nova-lite",
    "description": "Efficient model for low-latency assistance, extraction, and routine automation",
    "releaseDate": "2024-12-03",
@@ -11236,9 +11328,9 @@
   },
   {
    "id": "amazon/nova-lite-v1",
-   "name": "Amazon: Nova Lite 1.0",
+   "name": "Nova Lite 1.0",
    "family": "nova-lite",
-   "description": "Efficient model for low-latency assistance, extraction, and routine automation",
+   "description": "Nova Lite is a fast, low-cost multimodal foundation model capable of reasoning over text, images, and video in 200+ languages.",
    "releaseDate": "2024-12-05",
    "lastUpdated": "2024-12-05",
    "status": null,
@@ -11369,9 +11461,9 @@
   },
   {
    "id": "amazon/nova-micro-v1",
-   "name": "Amazon: Nova Micro 1.0",
+   "name": "Nova Micro 1.0",
    "family": "nova-micro",
-   "description": "Efficient model for low-latency assistance, extraction, and routine automation",
+   "description": "Nova Micro is a multilingual text-to-text foundation model with strong reasoning capabilities and broad language coverage across 200+ languages.",
    "releaseDate": "2024-12-05",
    "lastUpdated": "2024-12-05",
    "status": null,
@@ -11501,7 +11593,7 @@
   },
   {
    "id": "amazon/nova-pro-v1",
-   "name": "Amazon: Nova Pro 1.0",
+   "name": "Nova Pro 1.0",
    "family": "nova-pro",
    "description": "Flagship model for demanding analysis, coding, and production agent workflows",
    "releaseDate": "2024-12-05",
@@ -11684,12 +11776,12 @@
   },
   {
    "id": "anthropic/claude-3-5-haiku-20241022",
-   "name": "Anthropic: Claude 3.5 Haiku",
+   "name": "Claude-Haiku-3.5",
    "family": "claude-haiku",
    "description": "Fast Claude model for responsive assistance, classification, and lightweight agents",
    "releaseDate": "2024-10-22",
    "lastUpdated": "2024-10-22",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 3,
    "providers": [
@@ -11778,12 +11870,12 @@
   },
   {
    "id": "anthropic/claude-3-5-sonnet-20241022",
-   "name": "Anthropic: Claude 3.5 Sonnet v2",
+   "name": "Claude-Sonnet-3.5",
    "family": "claude-sonnet",
    "description": "Balanced Claude model for coding, analysis, agent workflows, and cost control",
    "releaseDate": "2024-10-22",
    "lastUpdated": "2024-10-22",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 2,
    "providers": [
@@ -11871,12 +11963,12 @@
   },
   {
    "id": "anthropic/claude-3-7-sonnet-20250219",
-   "name": "Anthropic: Claude 3.7 Sonnet",
+   "name": "Claude-Sonnet-3.7",
    "family": "claude-sonnet",
    "description": "Balanced Claude model for coding, analysis, agent workflows, and cost control",
    "releaseDate": "2025-02-19",
    "lastUpdated": "2025-02-19",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 2,
    "providers": [
@@ -11964,12 +12056,12 @@
   },
   {
    "id": "anthropic/claude-3-haiku-20240307",
-   "name": "Anthropic: Claude 3 Haiku",
+   "name": "Claude-Haiku-3",
    "family": "claude-haiku",
    "description": "Legacy model retained for compatibility with older integrations",
    "releaseDate": "2024-03-13",
    "lastUpdated": "2024-03-13",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 3,
    "providers": [
@@ -12463,7 +12555,7 @@
    "lastUpdated": "2026-11-09",
    "status": null,
    "openWeights": false,
-   "providerCount": 43,
+   "providerCount": 44,
    "providers": [
     "302ai",
     "abacus",
@@ -12472,6 +12564,7 @@
     "aixy",
     "amazon-bedrock",
     "anthropic",
+    "apiko",
     "azure",
     "azure-cognitive-services",
     "cloudflare-ai-gateway",
@@ -12512,8 +12605,8 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 8.0,
-    "outputMedian": 40.0,
+    "inputMedian": 8,
+    "outputMedian": 40,
     "inputMin": 3.2,
     "outputMin": 16,
     "cacheReadMedian": 0.2,
@@ -12901,7 +12994,7 @@
    "lastUpdated": "2026-10-07",
    "status": null,
    "openWeights": false,
-   "providerCount": 60,
+   "providerCount": 62,
    "providers": [
     "302ai",
     "abacus",
@@ -12911,6 +13004,7 @@
     "aixy",
     "amazon-bedrock",
     "anthropic",
+    "apiko",
     "azure",
     "azure-cognitive-services",
     "bumo",
@@ -12931,6 +13025,7 @@
     "google-vertex",
     "google-vertex-anthropic",
     "hubris",
+    "inferall",
     "iteracompute",
     "kenari",
     "kilo",
@@ -13092,12 +13187,12 @@
   },
   {
    "id": "anthropic/claude-opus-4-0",
-   "name": "Anthropic: Claude Opus 4",
+   "name": "Claude-Opus-4",
    "family": "claude-opus",
    "description": "Flagship Claude model for deep reasoning, coding, and long-horizon agents",
    "releaseDate": "2025-05-22",
    "lastUpdated": "2025-05-22",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 2,
    "providers": [
@@ -14784,7 +14879,7 @@
    "lastUpdated": "2026-12-21",
    "status": null,
    "openWeights": false,
-   "providerCount": 35,
+   "providerCount": 37,
    "providers": [
     "302ai",
     "abacus",
@@ -14792,6 +14887,7 @@
     "aihubmix",
     "amazon-bedrock",
     "anthropic",
+    "apiko",
     "azure",
     "azure-cognitive-services",
     "cloudflare-ai-gateway",
@@ -14805,6 +14901,7 @@
     "google-vertex",
     "google-vertex-anthropic",
     "infer",
+    "inferall",
     "kilo",
     "llmgateway",
     "llmgateway-providers",
@@ -14827,10 +14924,10 @@
     "per": "1M tokens",
     "inputMedian": 4.0,
     "outputMedian": 20.0,
-    "inputMin": 1.97,
-    "outputMin": 9.81,
+    "inputMin": 1.6,
+    "outputMin": 8,
     "cacheReadMedian": 0.2,
-    "cacheWriteMedian": 5.0,
+    "cacheWriteMedian": 5,
     "blendedMedian": 8.0
    },
    "limits": {
@@ -14964,12 +15061,12 @@
   },
   {
    "id": "anthropic/claude-sonnet-4-0",
-   "name": "Anthropic: Claude Sonnet 4",
+   "name": "Claude-Sonnet-4",
    "family": "claude-sonnet",
    "description": "Balanced Claude model for coding, analysis, agent workflows, and cost control",
    "releaseDate": "2025-05-22",
    "lastUpdated": "2025-05-22",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 3,
    "providers": [
@@ -15122,7 +15219,7 @@
   },
   {
    "id": "anthropic/claude-sonnet-4-5-20250929",
-   "name": "Anthropic: Claude Sonnet 4.5 (20250929)",
+   "name": "Claude Sonnet 4.5",
    "family": "claude-sonnet",
    "description": "Balanced Claude model for coding, analysis, agent workflows, and cost control",
    "releaseDate": "2025-09-29",
@@ -15871,7 +15968,7 @@
    "lastUpdated": "2026-12-21",
    "status": null,
    "openWeights": false,
-   "providerCount": 35,
+   "providerCount": 37,
    "providers": [
     "302ai",
     "abacus",
@@ -15879,6 +15976,7 @@
     "aihubmix",
     "amazon-bedrock",
     "anthropic",
+    "apiko",
     "azure",
     "azure-cognitive-services",
     "cloudflare-ai-gateway",
@@ -15892,6 +15990,7 @@
     "google-vertex",
     "google-vertex-anthropic",
     "infer",
+    "inferall",
     "kilo",
     "llmgateway",
     "llmgateway-providers",
@@ -15914,8 +16013,8 @@
     "per": "1M tokens",
     "inputMedian": 2,
     "outputMedian": 10,
-    "inputMin": 0.99,
-    "outputMin": 4.91,
+    "inputMin": 0.86,
+    "outputMin": 4.3,
     "cacheReadMedian": 0.1,
     "cacheWriteMedian": 2.5,
     "blendedMedian": 4.0
@@ -21104,9 +21203,9 @@
   },
   {
    "id": "baai/bge-reranker-v2-m3",
-   "name": "BGE Reranker V2 M3",
+   "name": "BGE Reranker v2 M3",
    "family": "bge-reranker",
-   "description": "Lightweight multilingual cross-encoder that scores query-document relevance",
+   "description": "Reranking model for improving retrieval quality in search and recommendation systems",
    "releaseDate": "2024-03-15",
    "lastUpdated": "2024-03-15",
    "status": null,
@@ -21278,7 +21377,7 @@
    "description": "Baidu's open ERNIE 5.5 Flash checkpoint uses 14B active parameters for coding, reasoning and tool use.",
    "releaseDate": "2026-11-11",
    "lastUpdated": "2026-11-11",
-   "status": "beta",
+   "status": null,
    "openWeights": true,
    "providerCount": 3,
    "providers": [
@@ -22137,12 +22236,12 @@
   },
   {
    "id": "bytedance-seed/seed-1-8",
-   "name": "doubao-seed-1-8-251215",
+   "name": "Doubao-Seed-1.8",
    "family": "seed",
-   "description": "ByteDance Seed model for multimodal reasoning, long-context analysis, and agent workflows",
+   "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
    "releaseDate": "2025-12-28",
    "lastUpdated": "2025-12-28",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 2,
    "providers": [
@@ -22201,12 +22300,12 @@
   },
   {
    "id": "bytedance-seed/seed-2.0-code",
-   "name": "Seed 2.0 Code",
+   "name": "Doubao Seed 2.0 Code",
    "family": "seed-code",
    "description": "Coding model for repository understanding, refactors, and agentic engineering tasks",
    "releaseDate": "2026-02-14",
    "lastUpdated": "2026-02-14",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 12,
    "providers": [
@@ -22279,12 +22378,12 @@
   },
   {
    "id": "bytedance-seed/seed-2.0-lite",
-   "name": "Seed 2.0 Lite",
+   "name": "Doubao-Seed-2.0-lite",
    "family": "seed-lite",
-   "description": "Cost-efficient ByteDance Seed 2.0 model for production chat, analysis, and structured generation",
+   "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
    "releaseDate": "2026-02-14",
    "lastUpdated": "2026-02-14",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 12,
    "providers": [
@@ -22364,12 +22463,12 @@
   },
   {
    "id": "bytedance-seed/seed-2.0-mini",
-   "name": "Seed 2.0 Mini",
+   "name": "Doubao-Seed-2.0-mini",
    "family": "seed-mini",
-   "description": "Lightweight ByteDance Seed 2.0 model for low-latency multimodal reasoning and high-volume tasks",
+   "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
    "releaseDate": "2026-02-14",
    "lastUpdated": "2026-02-14",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 12,
    "providers": [
@@ -22449,12 +22548,12 @@
   },
   {
    "id": "bytedance-seed/seed-2.0-pro",
-   "name": "Seed 2.0 Pro",
+   "name": "Doubao-Seed-2.0-pro",
    "family": "seed-pro",
-   "description": "Flagship ByteDance Seed 2.0 model for complex multimodal reasoning and long-horizon agent workflows",
+   "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
    "releaseDate": "2026-02-14",
    "lastUpdated": "2026-02-14",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 11,
    "providers": [
@@ -22662,9 +22761,9 @@
   },
   {
    "id": "bytedance-seed/seed-2.1-turbo",
-   "name": "ByteDance Seed: Seed 2.1 Turbo",
+   "name": "Seed 2.1 Turbo",
    "family": "seed-turbo",
-   "description": "Seed 2.1 Turbo is a multimodal model from ByteDance Seed for coding and long-horizon agent workflows. It is suited for end-to-end software delivery, multi-step task execution, and understanding visual and...",
+   "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
    "releaseDate": "2026-06-23",
    "lastUpdated": "2026-06-23",
    "status": null,
@@ -26209,7 +26308,7 @@
    "description": "High-accuracy OCR model for extracting text from documents, screenshots, receipts, and natural scenes",
    "releaseDate": "2026-01-27",
    "lastUpdated": "2026-01-27",
-   "status": "beta",
+   "status": null,
    "openWeights": true,
    "providerCount": 2,
    "providers": [
@@ -26372,11 +26471,11 @@
   },
   {
    "id": "deepseek/deepseek-r1-0528",
-   "name": "DeepSeek R1 0528",
+   "name": "siliconflow/deepseek-r1-0528",
    "family": "deepseek-r",
    "description": "May 2025 DeepSeek R1 update with improved mathematics, coding, and reasoning",
    "releaseDate": "2025-05-28",
-   "lastUpdated": "2025-05-28",
+   "lastUpdated": "2025-11-25",
    "status": null,
    "openWeights": true,
    "providerCount": 18,
@@ -26728,7 +26827,7 @@
    "id": "deepseek/deepseek-v3",
    "name": "DeepSeek V3",
    "family": "deepseek",
-   "description": "Open DeepSeek MoE chat model for coding, math, and general reasoning",
+   "description": "DeepSeek chat model for instruction following, coding, and analysis",
    "releaseDate": "2024-12-26",
    "lastUpdated": "2024-12-26",
    "status": null,
@@ -26830,11 +26929,11 @@
   },
   {
    "id": "deepseek/deepseek-v3-0324",
-   "name": "deepseek-ai/DeepSeek-V3",
+   "name": "siliconflow/deepseek-v3-0324",
    "family": "deepseek",
-   "description": "DeepSeek chat model for instruction following, coding, and analysis",
+   "description": "March 2025 checkpoint of DeepSeek-V3 with improved reasoning and coding",
    "releaseDate": "2025-03-24",
-   "lastUpdated": "2025-03-24",
+   "lastUpdated": "2025-11-25",
    "status": null,
    "openWeights": true,
    "providerCount": 9,
@@ -26894,7 +26993,7 @@
   },
   {
    "id": "deepseek/deepseek-v3.1",
-   "name": "deepseek-ai/DeepSeek-V3.1",
+   "name": "DeepSeek V3.1",
    "family": "deepseek",
    "description": "DeepSeek chat model for instruction following, coding, and analysis",
    "releaseDate": "2025-08-21",
@@ -26968,11 +27067,11 @@
   },
   {
    "id": "deepseek/deepseek-v3.1-terminus",
-   "name": "DeepSeek V3.1 Terminus",
+   "name": "siliconflow/deepseek-v3.1-terminus",
    "family": "deepseek",
    "description": "Update to the hybrid-reasoning DeepSeek-V3.1 with steadier language output and stronger code and search agents",
    "releaseDate": "2025-09-22",
-   "lastUpdated": "2025-09-22",
+   "lastUpdated": "2025-11-25",
    "status": null,
    "openWeights": true,
    "providerCount": 5,
@@ -27099,7 +27198,7 @@
   },
   {
    "id": "deepseek/deepseek-v3.2",
-   "name": "DeepSeek V3.2 TEE",
+   "name": "siliconflow/deepseek-v3.2",
    "family": "deepseek",
    "description": "Hybrid-reasoning DeepSeek model with thinking and non-thinking modes, sparse attention, and tool-use",
    "releaseDate": "2025-12-01",
@@ -27638,7 +27737,7 @@
    "description": "Official DeepSeek V4 Flash release with enhanced agentic capabilities and integrated DSpark speculative decoding",
    "releaseDate": "2026-07-31",
    "lastUpdated": "2026-07-31",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 75,
    "providers": [
@@ -28328,13 +28427,13 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 0.2,
+    "inputMedian": 0.205602,
     "outputMedian": 0.8,
     "inputMin": 0,
     "outputMin": 0,
     "cacheReadMedian": 0.006,
-    "cacheWriteMedian": 0.24,
-    "blendedMedian": 0.35
+    "cacheWriteMedian": 0.29,
+    "blendedMedian": 0.354202
    },
    "limits": {
     "contextMax": 5000000,
@@ -28374,8 +28473,8 @@
    },
    "crossChecks": {
     "openrouter": {
-     "inputPer1M": 0.05,
-     "outputPer1M": 0.24,
+     "inputPer1M": 0.13,
+     "outputPer1M": 0.59,
      "context": 1048576
     }
    },
@@ -28387,7 +28486,7 @@
   },
   {
    "id": "deepseek/deepseek-v4.1-flash-1017",
-   "name": "DeepSeek V4.1 Flash 1017",
+   "name": "DeepSeek V4.1 Flash",
    "family": "deepseek-flash",
    "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
    "releaseDate": "2026-10-17",
@@ -28508,13 +28607,13 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 0.27,
-    "outputMedian": 1.08,
+    "inputMedian": 0.279125,
+    "outputMedian": 1.1165,
     "inputMin": 0,
     "outputMin": 0,
     "cacheReadMedian": 0.006,
     "cacheWriteMedian": 0,
-    "blendedMedian": 0.4725
+    "blendedMedian": 0.488469
    },
    "limits": {
     "contextMax": 1050000,
@@ -28567,14 +28666,14 @@
   },
   {
    "id": "deepseek/deepseek-v4.1-flash-1214",
-   "name": "DeepSeek V4.1 Flash 1214",
+   "name": "DeepSeek V4 Flash",
    "family": "deepseek-flash",
    "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
    "releaseDate": "2026-12-14",
    "lastUpdated": "2026-12-14",
-   "status": null,
+   "status": "deprecated",
    "openWeights": true,
-   "providerCount": 93,
+   "providerCount": 96,
    "providers": [
     "302ai",
     "abacus",
@@ -28586,6 +28685,7 @@
     "alibaba-cn",
     "alibaba-token-plan",
     "alibaba-token-plan-cn",
+    "apiko",
     "baseten",
     "byteplus",
     "cheapllm",
@@ -28625,6 +28725,7 @@
     "minimax-cn-coding-plan",
     "minimax-coding-plan",
     "modelscope",
+    "modular",
     "morph",
     "munito",
     "munito-eu",
@@ -28645,6 +28746,7 @@
     "prime",
     "privatemode-ai",
     "requesty",
+    "sandbase",
     "sarvam",
     "saygm",
     "scaleway",
@@ -30007,7 +30109,7 @@
    "id": "fireworks/ember-1",
    "name": "Ember-1",
    "family": "ember",
-   "description": "Specialized model from Fireworks built on Kimi K3, producing shorter reasoning traces with approximately 40% fewer tokens while maintaining comparable quality",
+   "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
    "releaseDate": "2026-09-22",
    "lastUpdated": "2026-09-22",
    "status": null,
@@ -30214,16 +30316,15 @@
    "lastUpdated": "2026-04-21",
    "status": "beta",
    "openWeights": false,
-   "providerCount": 2,
+   "providerCount": 1,
    "providers": [
-    "edenai",
     "google"
    ],
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 2.0,
-    "outputMedian": 12.0,
+    "inputMedian": 2,
+    "outputMedian": 12,
     "inputMin": 2,
     "outputMin": 12,
     "cacheReadMedian": 0.2,
@@ -30276,16 +30377,15 @@
    "lastUpdated": "2026-04-21",
    "status": "beta",
    "openWeights": false,
-   "providerCount": 2,
+   "providerCount": 1,
    "providers": [
-    "edenai",
     "google"
    ],
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 2.0,
-    "outputMedian": 12.0,
+    "inputMedian": 2,
+    "outputMedian": 12,
     "inputMin": 2,
     "outputMin": 12,
     "cacheReadMedian": 0.2,
@@ -30390,12 +30490,12 @@
   },
   {
    "id": "google/gemini-2.0-flash-lite",
-   "name": "gemini-2.0-flash-lite",
+   "name": "Gemini-2.0-Flash-Lite",
    "family": "gemini-flash-lite",
    "description": "Low-latency Gemini model for high-volume multimodal and agent workloads",
    "releaseDate": "2025-02-25",
    "lastUpdated": "2025-02-25",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 2,
    "providers": [
@@ -31458,9 +31558,9 @@
   },
   {
    "id": "google/gemini-3-pro-preview",
-   "name": "Google Gemini 3 Pro Preview",
+   "name": "Gemini 3 Pro Preview",
    "family": "gemini-pro",
-   "description": "Preview Gemini flagship for complex reasoning, coding, and rich multimodal prompts",
+   "description": "Advanced Gemini model for complex reasoning, coding, and multimodal analysis",
    "releaseDate": "2025-11-18",
    "lastUpdated": "2025-11-18",
    "status": null,
@@ -32127,12 +32227,12 @@
   },
   {
    "id": "google/gemini-3.1-pro-preview",
-   "name": "Gemini 3.1 Pro Preview",
+   "name": "Gemini Pro Latest",
    "family": "gemini-pro",
    "description": "Reasoning-first Gemini preview for agentic coding and complex problem solving",
    "releaseDate": "2026-02-19",
    "lastUpdated": "2026-02-19",
-   "status": "beta",
+   "status": null,
    "openWeights": false,
    "providerCount": 43,
    "providers": [
@@ -32983,13 +33083,13 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 0.75,
-    "outputMedian": 3.75,
+    "inputMedian": 1.5,
+    "outputMedian": 7.5,
     "inputMin": 0.45,
     "outputMin": 2.21,
-    "cacheReadMedian": 0.075,
-    "cacheWriteMedian": 0.041667,
-    "blendedMedian": 1.5
+    "cacheReadMedian": 0.15,
+    "cacheWriteMedian": 0.083333,
+    "blendedMedian": 3.0
    },
    "limits": {
     "contextMax": 1048576,
@@ -33022,20 +33122,20 @@
     ]
    },
    "fit": {
-    "costTier": "low",
+    "costTier": "medium",
     "capabilityTier": null,
     "capabilitySource": null,
     "hasFreeTier": false
    },
    "crossChecks": {
     "openrouter": {
-     "inputPer1M": 0.75,
-     "outputPer1M": 3.75,
+     "inputPer1M": 1.5,
+     "outputPer1M": 7.5,
      "context": 1048576
     },
     "litellm": {
-     "inputPer1M": 0.75,
-     "outputPer1M": 3.75,
+     "inputPer1M": 1.5,
+     "outputPer1M": 7.5,
      "context": 1048576
     }
    },
@@ -33139,13 +33239,13 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 0.75,
-    "outputMedian": 3.75,
+    "inputMedian": 1.425,
+    "outputMedian": 7.125,
     "inputMin": 0.72,
     "outputMin": 3.603,
-    "cacheReadMedian": 0.075,
-    "cacheWriteMedian": 0.041667,
-    "blendedMedian": 1.5
+    "cacheReadMedian": 0.15,
+    "cacheWriteMedian": 0.083333,
+    "blendedMedian": 2.85
    },
    "limits": {
     "contextMax": 1048576,
@@ -33178,7 +33278,7 @@
     ]
    },
    "fit": {
-    "costTier": "low",
+    "costTier": "medium",
     "capabilityTier": "low",
     "capabilitySource": "lmarena agent_capability overall (CC-BY-4.0)",
     "hasFreeTier": false,
@@ -33186,13 +33286,13 @@
    },
    "crossChecks": {
     "openrouter": {
-     "inputPer1M": 0.75,
-     "outputPer1M": 3.75,
+     "inputPer1M": 1.5,
+     "outputPer1M": 7.5,
      "context": 1048576
     },
     "litellm": {
-     "inputPer1M": 0.75,
-     "outputPer1M": 3.75,
+     "inputPer1M": 1.5,
+     "outputPer1M": 7.5,
      "context": 1048576
     }
    },
@@ -33331,13 +33431,13 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 0.75,
-    "outputMedian": 3.75,
+    "inputMedian": 0.79125,
+    "outputMedian": 3.95625,
     "inputMin": 0.162917,
     "outputMin": 0.814584,
-    "cacheReadMedian": 0.075,
-    "cacheWriteMedian": 0.083,
-    "blendedMedian": 1.5
+    "cacheReadMedian": 0.0795,
+    "cacheWriteMedian": 0.083333,
+    "blendedMedian": 1.5825
    },
    "limits": {
     "contextMax": 1048576,
@@ -33378,13 +33478,13 @@
    },
    "crossChecks": {
     "openrouter": {
-     "inputPer1M": 0.825,
-     "outputPer1M": 4.125,
+     "inputPer1M": 1.65,
+     "outputPer1M": 8.25,
      "context": 1048576
     },
     "litellm": {
-     "inputPer1M": 0.75,
-     "outputPer1M": 3.75,
+     "inputPer1M": 1.5,
+     "outputPer1M": 7.5,
      "context": 1048576
     }
    },
@@ -34060,7 +34160,7 @@
    "lastUpdated": "2026-11-12",
    "status": null,
    "openWeights": false,
-   "providerCount": 39,
+   "providerCount": 40,
    "providers": [
     "302ai",
     "abacus",
@@ -34079,6 +34179,7 @@
     "google",
     "google-vertex",
     "infer",
+    "inferall",
     "kenari",
     "kilo",
     "llmgateway",
@@ -34234,13 +34335,14 @@
    "lastUpdated": "2026-11-18",
    "status": null,
    "openWeights": false,
-   "providerCount": 36,
+   "providerCount": 37,
    "providers": [
     "302ai",
     "abacus",
     "aigrow",
     "aihubmix",
     "aixy",
+    "apiko",
     "cloudflare-ai-gateway",
     "concentrate",
     "cortecs",
@@ -34276,8 +34378,8 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 3,
-    "outputMedian": 15,
+    "inputMedian": 3.0,
+    "outputMedian": 15.0,
     "inputMin": 0.89,
     "outputMin": 4.42,
     "cacheReadMedian": 0.15,
@@ -34596,8 +34698,8 @@
    },
    "crossChecks": {
     "litellm": {
-     "inputPer1M": 0.75,
-     "outputPer1M": 3.75,
+     "inputPer1M": 1.5,
+     "outputPer1M": 7.5,
      "context": 1048576
     }
    },
@@ -34690,11 +34792,12 @@
    "lastUpdated": "2026-12-18",
    "status": null,
    "openWeights": false,
-   "providerCount": 23,
+   "providerCount": 24,
    "providers": [
     "abacus",
     "aigrow",
     "aihubmix",
+    "apiko",
     "cloudflare-ai-gateway",
     "concentrate",
     "crossmodel",
@@ -34840,9 +34943,9 @@
   },
   {
    "id": "google/gemini-nano-banana-2.1",
-   "name": "Nano Banana 2.1",
+   "name": "Gemini Nano Banana 2.1",
    "family": "nano-banana",
-   "description": "Image model for prompt-driven generation, multi-turn editing, and visual design workflows",
+   "description": "Image model for prompt-driven generation, editing, and visual design workflows",
    "releaseDate": "2026-10-06",
    "lastUpdated": "2026-10-06",
    "status": null,
@@ -34921,9 +35024,9 @@
   },
   {
    "id": "google/gemini-nano-banana-3",
-   "name": "Google: Nano Banana 3",
+   "name": "Gemini Nano Banana 3",
    "family": "nano-banana",
-   "description": "Nano Banana 3 (Gemini Nano Banana 3) is Google's image generation and editing model, succeeding Nano Banana 2.1. It accepts text and image inputs and returns images with optional text....",
+   "description": "Image model for generation and editing with native transparency, layer decomposition, object segmentation, and up to 8K output",
    "releaseDate": "2026-12-08",
    "lastUpdated": "2026-12-08",
    "status": null,
@@ -35001,9 +35104,9 @@
   },
   {
    "id": "google/gemini-omni-1.1-flash",
-   "name": "Google: Gemini Omni 1.1 Flash",
+   "name": "Gemini-Omni-1.1-Flash",
    "family": "gemini-omni-flash",
-   "description": "Gemini Omni 1.1 Flash is Google's native multimodal video generation and editing model, the generally available successor to Gemini Omni Flash Preview. It is suited for text-to-video, image-to-video, first and...",
+   "description": "Video generation and editing model for scene extension, frame interpolation, and reference-guided multimodal control",
    "releaseDate": "2026-08-27",
    "lastUpdated": "2026-08-27",
    "status": null,
@@ -35072,9 +35175,9 @@
   },
   {
    "id": "google/gemini-omni-1.2-flash",
-   "name": "Google: Gemini Omni 1.2 Flash",
+   "name": "Gemini Omni 1.2 Flash",
    "family": "gemini-omni-flash",
-   "description": "Gemini Omni 1.2 Flash is Google's native multimodal video generation and editing model, the successor to Gemini Omni 1.1 Flash. It generates clips up to 15 seconds long with native...",
+   "description": "Omni-modal model for text, vision, audio, and multimodal agent tasks",
    "releaseDate": "2026-11-05",
    "lastUpdated": "2026-11-05",
    "status": null,
@@ -35145,9 +35248,9 @@
   },
   {
    "id": "google/gemini-omni-flash-preview",
-   "name": "Google: Gemini Omni Flash Preview",
+   "name": "Gemini Omni Flash Preview",
    "family": "gemini-omni-flash",
-   "description": "Gemini Omni Flash (Preview) is a multimodal model designed for video, image, and text tasks. It is optimized for video generation, offering video output alongside text responses in a single model.",
+   "description": "Video generation and editing model for fast, conversational text- and image-to-video workflows",
    "releaseDate": "2026-06-30",
    "lastUpdated": "2026-06-30",
    "status": null,
@@ -35291,13 +35394,13 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 1,
-    "outputMedian": 5,
-    "inputMin": 1,
-    "outputMin": 5,
-    "cacheReadMedian": 0.1,
+    "inputMedian": 2,
+    "outputMedian": 10,
+    "inputMin": 2,
+    "outputMin": 10,
+    "cacheReadMedian": 0.2,
     "cacheWriteMedian": null,
-    "blendedMedian": 2.0
+    "blendedMedian": 4.0
    },
    "limits": {
     "contextMax": 131072,
@@ -35335,8 +35438,8 @@
    },
    "crossChecks": {
     "litellm": {
-     "inputPer1M": 1.0,
-     "outputPer1M": 5.0,
+     "inputPer1M": 2.0,
+     "outputPer1M": 10.0,
      "context": 131072
     }
    },
@@ -35560,12 +35663,12 @@
   },
   {
    "id": "google/gemma-3-27b-it",
-   "name": "Gemma 3 27B IT",
+   "name": "Google Gemma 3 27B Instruct",
    "family": "gemma",
-   "description": "Largest open Gemma 3 instruction model for multilingual text generation and visual understanding",
+   "description": "Open Gemma instruction model for efficient chat and self-hosted deployments",
    "releaseDate": "2025-03-12",
    "lastUpdated": "2025-03-12",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 15,
    "providers": [
@@ -35672,12 +35775,12 @@
   },
   {
    "id": "google/gemma-3-4b-it",
-   "name": "Gemma 3 4B IT",
+   "name": "Gemma 3 4B",
    "family": "gemma",
-   "description": "Open multimodal Gemma instruction model for efficient text generation and image understanding",
+   "description": "Open Gemma instruction model for efficient chat and self-hosted deployments",
    "releaseDate": "2025-03-12",
    "lastUpdated": "2025-03-12",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 10,
    "providers": [
@@ -35779,12 +35882,12 @@
   },
   {
    "id": "google/gemma-4-12b-it",
-   "name": "Gemma 4 12B IT",
+   "name": "Gemma 4 12B Instruct",
    "family": "gemma",
    "description": "Compact Gemma 4 instruction model for open, self-hosted chat and reasoning",
    "releaseDate": "2026-06-09",
    "lastUpdated": "2026-06-09",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 5,
    "providers": [
@@ -35897,7 +36000,7 @@
     "outputMedian": 0.334,
     "inputMin": 0,
     "outputMin": 0,
-    "cacheReadMedian": 0.031,
+    "cacheReadMedian": 0.025,
     "cacheWriteMedian": 0,
     "blendedMedian": 0.148975
    },
@@ -36068,8 +36171,8 @@
    },
    "crossChecks": {
     "openrouter": {
-     "inputPer1M": 0.059,
-     "outputPer1M": 0.098,
+     "inputPer1M": 0.079,
+     "outputPer1M": 0.132,
      "context": 262144
     }
    },
@@ -36932,7 +37035,7 @@
    "id": "gryphe/mythomax-l2-13b",
    "name": "MythoMax 13B",
    "family": "mythomax",
-   "description": "Open-weight instruction model for adaptable chat and self-hosted production workloads",
+   "description": "Llama 2 merge combining MythoLogic and Huginn for creative writing and roleplay",
    "releaseDate": "2023-08-10",
    "lastUpdated": "2023-08-10",
    "status": null,
@@ -38223,9 +38326,9 @@
   },
   {
    "id": "ibm/granite-4-h-micro",
-   "name": "Granite 4.0 H Micro",
+   "name": "Granite-4.0-H-Micro",
    "family": "granite-micro",
-   "description": "Efficient model for low-latency assistance, extraction, and routine automation",
+   "description": "Compact open-weight hybrid Granite model for lightweight enterprise chat and tool calling",
    "releaseDate": "2025-10-02",
    "lastUpdated": "2025-10-02",
    "status": null,
@@ -38373,7 +38476,7 @@
    "id": "ibm/granite-4.2-8b",
    "name": "Granite 4.2 8B",
    "family": "granite",
-   "description": "Reasoning model for deliberate analysis, multi-step problem solving, and tool use",
+   "description": "Granite 4.2 8B is an instruct model capable of enhanced tool calling, instruction following, and chat capabilities.",
    "releaseDate": "2026-08-25",
    "lastUpdated": "2026-08-25",
    "status": null,
@@ -38822,12 +38925,12 @@
   },
   {
    "id": "inclusionai/ling-3.0-flash",
-   "name": "Ling-3.0-flash Free",
-   "family": "ling-flash-free",
-   "description": "Efficient model for low-latency assistance, extraction, and routine automation",
+   "name": "Ling 3.0 Flash",
+   "family": "ling-flash",
+   "description": "Hybrid-linear MoE reasoning model with 124B total and 5.1B active parameters for efficient agents",
    "releaseDate": "2026-07-23",
    "lastUpdated": "2026-07-23",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 8,
    "providers": [
@@ -38890,12 +38993,12 @@
   },
   {
    "id": "inclusionai/ling-3.0-flash-fin",
-   "name": "Ling 3.0 Flash Fin Free",
-   "family": "ling-flash-free",
+   "name": "Ling 3.0 Flash Fin",
+   "family": "ling-flash",
    "description": "Finance-enhanced model for financial research, multi-step investment workflows, and long-horizon planning and execution",
    "releaseDate": "2026-08-27",
    "lastUpdated": "2026-09-03",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 4,
    "providers": [
@@ -38952,9 +39055,9 @@
   },
   {
    "id": "inclusionai/ling-3.0-flash-sante",
-   "name": "inclusionAI: Ling 3.0 Flash Sante",
+   "name": "Ling 3.0 Flash Sante",
    "family": "ling-flash",
-   "description": "Ling-3.0-Flash-Sante is inclusionAI\u2019s language model specialized for health and medicine, built on a Mixture-of-Experts architecture with 124 billion total parameters and approximately 5.1 billion active per token. With a 256K context window and function calling, it supports medical knowledge reasoning, evidence-based retrieval, and complex medical workflows while retaining general reasoning, coding, and agentic capabilities.",
+   "description": "Efficient model for low-latency assistance, extraction, and routine automation",
    "releaseDate": "2026-09-04",
    "lastUpdated": "2026-09-04",
    "status": null,
@@ -39077,12 +39180,12 @@
   },
   {
    "id": "inclusionai/ling-3.0-tiny",
-   "name": "Ling-3.0-tiny Free",
-   "family": "ling-tiny-free",
-   "description": "Compact MoE model for responsive agents, instruction following, and multi-turn conversations",
+   "name": "Ling 3.0 Tiny",
+   "family": "ling-tiny",
+   "description": "Lightweight hybrid-linear MoE reasoning model with 7.9B total and 1.3B active parameters for on-device deployment and offline agents",
    "releaseDate": "2026-08-07",
    "lastUpdated": "2026-08-07",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 2,
    "providers": [
@@ -39215,7 +39318,7 @@
    "id": "inclusionai/ling-3.1-flash-1019",
    "name": "Ling 3.1 Flash 1019",
    "family": "ling-flash",
-   "description": "Upgraded Ling-3.1-flash with a 1M-token context and stronger agentic and scientific performance",
+   "description": "Efficient model for low-latency assistance, extraction, and routine automation",
    "releaseDate": "2026-10-30",
    "lastUpdated": "2026-10-30",
    "status": null,
@@ -39275,9 +39378,9 @@
   },
   {
    "id": "inclusionai/ling-3.2-air",
-   "name": "inclusionAI: Ling 3.2 Air",
+   "name": "Ling 3.2 Air",
    "family": "ling-air",
-   "description": "Ling-3.2-air is an open-weight, native multimodal model from inclusionAI designed to combine computational efficiency with strong reasoning, workflow automation, and professional document understanding. It employs a hybrid-linear Mixture-of-Experts (MoE) architecture...",
+   "description": "Open-weight native multimodal MoE model with 124B total and 5.5B active parameters for coding, agent workflows, and document reasoning",
    "releaseDate": "2026-11-24",
    "lastUpdated": "2026-11-24",
    "status": null,
@@ -39622,9 +39725,9 @@
   },
   {
    "id": "inference-net/schematron-v2-small",
-   "name": "Inference.net: Schematron V2 Small",
+   "name": "Schematron V2 Small",
    "family": "schematron-small",
-   "description": "Schematron V2 Small is a 3B-parameter HTML-to-JSON extraction model from Inference.net. It prioritizes extraction quality for complex schemas and long pages. Extraction instructions must be supplied through a JSON schema...",
+   "description": "Efficient model for low-latency assistance, extraction, and routine automation",
    "releaseDate": "2026-04-16",
    "lastUpdated": "2026-04-16",
    "status": null,
@@ -39688,9 +39791,9 @@
   },
   {
    "id": "inference-net/schematron-v2-turbo",
-   "name": "Inference.net: Schematron V2 Turbo",
+   "name": "Schematron V2 Turbo",
    "family": "schematron-turbo",
-   "description": "Schematron V2 Turbo is a 3B-parameter HTML-to-JSON extraction model from Inference.net. It prioritizes throughput for high-volume extraction workloads. Extraction instructions must be supplied through a JSON schema in response_format rather...",
+   "description": "Efficient model for low-latency assistance, extraction, and routine automation",
    "releaseDate": "2026-04-16",
    "lastUpdated": "2026-04-16",
    "status": null,
@@ -45772,7 +45875,7 @@
     "reasoning": true,
     "toolCall": true,
     "structuredOutput": true,
-    "attachment": false,
+    "attachment": true,
     "effortValues": [
      "high",
      "low",
@@ -45781,7 +45884,9 @@
    },
    "modalities": {
     "input": [
-     "text"
+     "image",
+     "text",
+     "video"
     ],
     "output": [
      "text"
@@ -46257,9 +46362,9 @@
   },
   {
    "id": "liquid/lfm2.5-24b-a2b",
-   "name": "LiquidAI: LFM2.5-24B-A2B",
+   "name": "LFM2.5-24B-A2B",
    "family": "lfm",
-   "description": "LFM2.5-24B-A2B is a mixture-of-experts reasoning model from Liquid AI with 24B total and 2.45B active parameters. It always reasons before answering and is built for agents that call tools. Liquid...",
+   "description": "Reasoning model for deliberate analysis, multi-step problem solving, and tool use",
    "releaseDate": "2026-10-13",
    "lastUpdated": "2026-10-13",
    "status": null,
@@ -46324,7 +46429,7 @@
   },
   {
    "id": "liquid/lfm3-1.7b",
-   "name": "LiquidAI: LFM3-1.7B (free)",
+   "name": "LiquidAI: LFM3-1.7B",
    "family": "lfm",
    "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
    "releaseDate": "2026-10-27",
@@ -48057,62 +48162,6 @@
    },
    "fit": {
     "costTier": "medium",
-    "capabilityTier": null,
-    "capabilitySource": null,
-    "hasFreeTier": false
-   },
-   "crossChecks": {},
-   "provenance": {
-    "identity": "models_dev",
-    "pricing": "models_dev median across providers",
-    "capabilities": "models_dev"
-   }
-  },
-  {
-   "id": "llmgateway-providers/greenference/qwen3-14b",
-   "name": "Qwen3 14B (greenference)",
-   "family": null,
-   "description": "Tool-capable chat model for instruction following and agentic application workflows",
-   "releaseDate": "2025-04-28",
-   "lastUpdated": "2025-04-28",
-   "status": null,
-   "openWeights": false,
-   "providerCount": 1,
-   "providers": [
-    "llmgateway-providers"
-   ],
-   "pricing": {
-    "currency": "USD",
-    "per": "1M tokens",
-    "inputMedian": 0.0608,
-    "outputMedian": 0.1824,
-    "inputMin": 0.0608,
-    "outputMin": 0.1824,
-    "cacheReadMedian": null,
-    "cacheWriteMedian": null,
-    "blendedMedian": 0.0912
-   },
-   "limits": {
-    "contextMax": 16384,
-    "outputMax": 8192
-   },
-   "capabilities": {
-    "reasoning": false,
-    "toolCall": true,
-    "structuredOutput": true,
-    "attachment": false,
-    "effortValues": []
-   },
-   "modalities": {
-    "input": [
-     "text"
-    ],
-    "output": [
-     "text"
-    ]
-   },
-   "fit": {
-    "costTier": "very-low",
     "capabilityTier": null,
     "capabilitySource": null,
     "hasFreeTier": false
@@ -52552,7 +52601,7 @@
   },
   {
    "id": "magicpath/juice-1",
-   "name": "MagicPath: Juice 1",
+   "name": "Juice 1",
    "family": "juice",
    "description": "MagicPath design model that turns a page brief and optional reference images into one complete HTML page",
    "releaseDate": "2026-12-04",
@@ -52787,12 +52836,12 @@
   },
   {
    "id": "meituan/longcat-2.5",
-   "name": "LongCat 2.5 Free",
-   "family": "longcat-free",
-   "description": "Meituan's multimodal reasoning model for long-horizon coding and agent tasks, with visual understanding and a 1M-token context window",
+   "name": "LongCat 2.5",
+   "family": "longcat",
+   "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
    "releaseDate": "2026-11-02",
    "lastUpdated": "2026-11-02",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 6,
    "providers": [
@@ -53086,7 +53135,7 @@
    "description": "Open Llama instruction model for multilingual chat, reasoning, and coding",
    "releaseDate": "2024-07-23",
    "lastUpdated": "2024-07-23",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 7,
    "providers": [
@@ -53488,9 +53537,9 @@
   },
   {
    "id": "meta/llama-3.2-3b-instruct",
-   "name": "Meta: Llama 3.2 3B Instruct",
+   "name": "Llama 3.2 3B",
    "family": "llama",
-   "description": "Open Llama instruction model for multilingual chat, reasoning, and coding",
+   "description": "Small instruction-tuned Llama model for multilingual dialogue and agentic retrieval",
    "releaseDate": "2024-09-25",
    "lastUpdated": "2024-09-25",
    "status": null,
@@ -53583,7 +53632,7 @@
   },
   {
    "id": "meta/llama-3.3-70b-instruct",
-   "name": "Meta-Llama-3_3-70B-Instruct",
+   "name": "Llama 3.3 70B",
    "family": "llama",
    "description": "Open Llama instruction model for multilingual chat, reasoning, and coding",
    "releaseDate": "2024-12-06",
@@ -53781,7 +53830,7 @@
   },
   {
    "id": "meta/llama-4-scout-17b-instruct",
-   "name": "Llama 4 Scout 17B 16E Instruct",
+   "name": "Llama 4 Scout 17B Instruct",
    "family": "llama",
    "description": "Open Llama with long-context vision for efficient multimodal agents",
    "releaseDate": "2025-04-05",
@@ -53849,9 +53898,9 @@
   },
   {
    "id": "meta/llama-guard-3-8b",
-   "name": "Llama Guard 3 8B",
+   "name": "Llama-Guard-3-8B",
    "family": "llama-guard",
-   "description": "Safety model for policy screening, moderation, and risk-aware routing workflows",
+   "description": "Llama 3.1-based safety classifier for moderating prompts and model responses",
    "releaseDate": "2024-07-23",
    "lastUpdated": "2024-07-23",
    "status": null,
@@ -53906,9 +53955,9 @@
   },
   {
    "id": "meta/llama-guard-4-12b",
-   "name": "Meta: Llama Guard 4 12B",
+   "name": "Llama Guard 4 12B",
    "family": "llama-guard",
-   "description": "Safety model for policy screening, moderation, and risk-aware routing workflows",
+   "description": "Multimodal Llama 4-based safety classifier for moderating prompts and responses",
    "releaseDate": "2025-04-29",
    "lastUpdated": "2025-04-29",
    "status": null,
@@ -53968,7 +54017,7 @@
   },
   {
    "id": "meta/llama-prompt-guard-2-22m",
-   "name": "Meta Llama Prompt Guard 2 22M",
+   "name": "Llama Prompt Guard 2 22M",
    "family": "llama-prompt-guard",
    "description": "22M-parameter (DeBERTa-xsmall) English classifier that detects prompt injection and jailbreak attempts",
    "releaseDate": "2025-04-29",
@@ -54026,7 +54075,7 @@
   },
   {
    "id": "meta/llama-prompt-guard-2-86m",
-   "name": "Meta Llama Prompt Guard 2 86M",
+   "name": "Llama Prompt Guard 2 86M",
    "family": "llama-prompt-guard",
    "description": "86M-parameter (mDeBERTa-base) multilingual classifier that detects prompt injection and jailbreak attempts",
    "releaseDate": "2025-04-29",
@@ -54513,7 +54562,7 @@
   },
   {
    "id": "meta/muse-glimmer-30b",
-   "name": "Muse Glimmer 30B (TR)",
+   "name": "Muse Glimmer 30B",
    "family": "muse-glimmer",
    "description": "Muse Glimmer is a 30-billion-parameter open-weight multimodal model from Meta Superintelligence Labs, distilled from Muse Spark for always-on local agents, tool use, coding, and image understanding.",
    "releaseDate": "2026-08-10",
@@ -55140,7 +55189,7 @@
   },
   {
    "id": "meta/muse-spark-open",
-   "name": "Muse Spark Open",
+   "name": "Muse-Spark-Open-816B-A42B-NVFP4",
    "family": "muse-spark",
    "description": "Muse Spark Open is an 816B total / 42B active open-weight multimodal reasoning model from Meta for coding and long-horizon agentic work, with 1M-token context.",
    "releaseDate": "2026-10-15",
@@ -55934,33 +55983,30 @@
   },
   {
    "id": "microsoft/phi-4",
-   "name": "Microsoft: Phi 4",
+   "name": "Phi-4",
    "family": "phi",
-   "description": "Open-weight instruction model for adaptable chat and self-hosted production workloads",
+   "description": "Compact Microsoft model trained on synthetic data for reasoning, math, and coding in English",
    "releaseDate": "2024-12-12",
    "lastUpdated": "2024-12-12",
    "status": null,
    "openWeights": true,
-   "providerCount": 7,
+   "providerCount": 4,
    "providers": [
     "azure",
     "azure-cognitive-services",
     "deepinfra",
-    "edenai",
-    "huggingface",
-    "kilo",
-    "openrouter"
+    "huggingface"
    ],
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 0.07,
-    "outputMedian": 0.14,
+    "inputMedian": 0.0975,
+    "outputMedian": 0.32,
     "inputMin": 0.07,
     "outputMin": 0.14,
     "cacheReadMedian": null,
     "cacheWriteMedian": null,
-    "blendedMedian": 0.0875
+    "blendedMedian": 0.153125
    },
    "limits": {
     "contextMax": 16384,
@@ -58856,10 +58902,9 @@
    "lastUpdated": "2026-12-14",
    "status": null,
    "openWeights": false,
-   "providerCount": 9,
+   "providerCount": 8,
    "providers": [
     "concentrate",
-    "edenai",
     "empiriolabs",
     "minimax",
     "minimax-cn",
@@ -58927,7 +58972,7 @@
    "description": "Open hybrid-attention MoE reasoning model with a million-token context and an 80K thinking budget",
    "releaseDate": "2025-06-17",
    "lastUpdated": "2025-06-17",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 2,
    "providers": [
@@ -58986,7 +59031,7 @@
    "lastUpdated": "2025-07-30",
    "status": "deprecated",
    "openWeights": false,
-   "providerCount": 10,
+   "providerCount": 9,
    "providers": [
     "aimlapi",
     "cortecs",
@@ -58996,8 +59041,7 @@
     "llmgateway-providers",
     "lowrouter",
     "mistral",
-    "nano-gpt",
-    "openrouter"
+    "nano-gpt"
    ],
    "pricing": {
     "currency": "USD",
@@ -59006,7 +59050,7 @@
     "outputMedian": 0.9,
     "inputMin": 0.3,
     "outputMin": 0.9,
-    "cacheReadMedian": 0.0314,
+    "cacheReadMedian": 0.03157,
     "cacheWriteMedian": null,
     "blendedMedian": 0.45
    },
@@ -59114,12 +59158,11 @@
    "lastUpdated": "2025-01-04",
    "status": "deprecated",
    "openWeights": true,
-   "providerCount": 4,
+   "providerCount": 3,
    "providers": [
     "edenai",
     "merge-gateway",
-    "mistral",
-    "vercel"
+    "mistral"
    ],
    "pricing": {
     "currency": "USD",
@@ -59173,12 +59216,12 @@
   },
   {
    "id": "mistral/devstral-2512",
-   "name": "Devstral 2 123B",
+   "name": "Devstral 2",
    "family": "devstral",
-   "description": "Mistral's coding-agent model for repository work, terminal tasks, and software fixes",
+   "description": "Mistral coding agent model for repository tasks and software engineering workflows",
    "releaseDate": "2025-12-09",
    "lastUpdated": "2025-12-09",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 9,
    "providers": [
@@ -59233,6 +59276,26 @@
     "identity": "models_dev",
     "pricing": "models_dev median across providers",
     "capabilities": "models_dev"
+   },
+   "arena": {
+    "source": "lmarena",
+    "license": "CC-BY-4.0",
+    "scores": [
+     {
+      "subset": "webdev",
+      "category": "overall",
+      "modelName": "Devstral 2",
+      "arenaModelName": "Devstral 2",
+      "organization": "mistral",
+      "effort": null,
+      "score": 1195.8395226330056,
+      "scoreLower": 1174.961023467268,
+      "scoreUpper": 1216.7180217987434,
+      "count": 1172,
+      "rank": 175,
+      "publishDate": "2026-12-29"
+     }
+    ]
    }
   },
   {
@@ -59537,9 +59600,9 @@
   },
   {
    "id": "mistral/ministral-14b",
-   "name": "Mistral: Ministral 14B",
+   "name": "Ministral 14B",
    "family": "ministral",
-   "description": "Ministral 3 14B is the largest model in the Ministral 3 family, offering state-of-the-art capabilities and performance comparable to its larger Mistral Small 3.2 24B counterpart. Optimized for local deployment, it delivers high performance across diverse hardware, including local setups.",
+   "description": "Compact Mistral model for edge, latency-sensitive, and cost-efficient workloads",
    "releaseDate": "2025-12-02",
    "lastUpdated": "2025-12-02",
    "status": null,
@@ -59599,7 +59662,7 @@
    "id": "mistral/ministral-14b-2512",
    "name": "Ministral 3 14B 2512",
    "family": "ministral",
-   "description": "Compact Mistral model for edge, latency-sensitive, and cost-efficient workloads",
+   "description": "Ministral 3 14B is a frontier-level 14B multimodal model optimized for local deployment, delivering state-of-the-art text and vision reasoning with a 256K context window and strong agentic capabilities.",
    "releaseDate": "2025-12-02",
    "lastUpdated": "2025-12-02",
    "status": null,
@@ -59732,7 +59795,7 @@
   },
   {
    "id": "mistral/ministral-3-3b-instruct-2512",
-   "name": "Ministral 3 3B (latest)",
+   "name": "Ministral 3 3B",
    "family": "ministral",
    "description": "Compact open vision-language model for edge deployment, instruction following, and tool use",
    "releaseDate": "2025-12-02",
@@ -59913,7 +59976,7 @@
    "id": "mistral/ministral-3b-2512",
    "name": "Ministral 3 3B 2512",
    "family": "ministral",
-   "description": "Compact Mistral model for edge, latency-sensitive, and cost-efficient workloads",
+   "description": "Ministral 3 3B is a compact, efficient multimodal model with strong language, vision capabilities, and ideal for custom fine-tuning.",
    "releaseDate": "2025-12-02",
    "lastUpdated": "2025-12-02",
    "status": null,
@@ -59984,7 +60047,7 @@
    "id": "mistral/ministral-8b-2512",
    "name": "Ministral 3 8B 2512",
    "family": "ministral",
-   "description": "Compact Mistral model for edge, latency-sensitive, and cost-efficient workloads",
+   "description": "Ministral 3 8B is a balanced, efficient multimodal model offering strong text and vision capabilities, optimized for edge and local deployment.",
    "releaseDate": "2025-12-02",
    "lastUpdated": "2025-12-02",
    "status": null,
@@ -61147,9 +61210,9 @@
   },
   {
    "id": "mistral/mistral-medium-3-5",
-   "name": "Mistral Medium 3.5 (Mistral AI)",
+   "name": "mistral-medium-3.5",
    "family": "mistral-medium",
-   "description": "Mistral model for multilingual chat, reasoning, and tool-assisted workflows",
+   "description": "Mistral Medium 3.5 is a frontier multimodal 128B model combining reasoning, coding, and instruction-following with strong agentic performance and efficient deployment.",
    "releaseDate": "2026-04-28",
    "lastUpdated": "2026-04-28",
    "status": null,
@@ -61296,9 +61359,9 @@
   },
   {
    "id": "mistral/mistral-nemo",
-   "name": "Mistral Nemo",
+   "name": "Mistral Nemo Instruct 2407",
    "family": "mistral-nemo",
-   "description": "Efficient Mistral-NVIDIA open model for multilingual chat and local deployment",
+   "description": "Mistral model for multilingual chat, reasoning, and tool-assisted workflows",
    "releaseDate": "2024-07-18",
    "lastUpdated": "2024-07-18",
    "status": null,
@@ -61364,7 +61427,7 @@
   },
   {
    "id": "mistral/mistral-small-24b-instruct-2501",
-   "name": "Mistral Small 3",
+   "name": "Mistral Small 24B",
    "family": "mistral-small",
    "description": "Efficient Mistral model for fast chat, extraction, and production assistants",
    "releaseDate": "2025-01-30",
@@ -61460,7 +61523,7 @@
   },
   {
    "id": "mistral/mistral-small-2506",
-   "name": "Mistral Small 3.2",
+   "name": "Mistral Small 3.2 24B Instruct (2506)",
    "family": "mistral-small",
    "description": "Efficient Mistral model for fast chat, extraction, and production assistants",
    "releaseDate": "2025-06-20",
@@ -61611,9 +61674,9 @@
   },
   {
    "id": "mistral/mistral-small-3-1-24b-instruct-2503",
-   "name": "Mistral Small 3.1 24B Instruct",
+   "name": "mistral-small-2503",
    "family": "mistral-small",
-   "description": "Efficient Mistral model for fast chat, extraction, and production assistants",
+   "description": "Combines advanced text and vision capabilities with 24 billion parameters, supporting multilingual tasks and long contexts up to 131k tokens, making it versatile for various applications without sacrificing performance.",
    "releaseDate": "2025-03-17",
    "lastUpdated": "2025-03-17",
    "status": null,
@@ -61705,7 +61768,7 @@
   },
   {
    "id": "mistral/mistral-small-3.1-24b-instruct",
-   "name": "Mistral Small 3.1 24B",
+   "name": "Mistral Small 3.1 24B Instruct",
    "family": "mistral-small",
    "description": "Efficient Mistral model for fast chat, extraction, and production assistants",
    "releaseDate": "2025-03-17",
@@ -61769,7 +61832,7 @@
   },
   {
    "id": "mistral/mistral-small-3.2-24b-instruct",
-   "name": "Mistral-Small-3.2-24B-Instruct-2506",
+   "name": "Mistral Small 3.2 24B Instruct 2506",
    "family": "mistral-small",
    "description": "Efficient Mistral model for fast chat, extraction, and production assistants",
    "releaseDate": "2025-06-20",
@@ -61908,7 +61971,7 @@
    "id": "mistral/mixtral-8x7b-instruct-v0.1",
    "name": "Mixtral 8x7B Instruct v0.1",
    "family": "mixtral",
-   "description": "Open sparse mixture-of-experts Mistral instruction model",
+   "description": "Reasoning model for deliberate analysis, multi-step problem solving, and tool use",
    "releaseDate": "2023-12-11",
    "lastUpdated": "2023-12-11",
    "status": null,
@@ -62055,9 +62118,9 @@
   },
   {
    "id": "mistral/pixtral-large-2502",
-   "name": "Pixtral Large (25.02) (EU)",
+   "name": "Pixtral Large (25.02)",
    "family": "pixtral-large",
-   "description": "Mistral vision-language model for image understanding and multimodal chat",
+   "description": "Pixtral Large (25.02) is a 124B open-weight multimodal model built on Mistral Large 2, offering advanced image understanding and strong performance across text and code tasks.",
    "releaseDate": "2025-04-08",
    "lastUpdated": "2025-04-08",
    "status": null,
@@ -62182,9 +62245,9 @@
   },
   {
    "id": "mistral/voxtral-mini-3b-2507",
-   "name": "Voxtral Mini 3B",
+   "name": "Voxtral Mini 3B 2507",
    "family": "voxtral-mini",
-   "description": "Speech-to-text model for audio transcription, translation, and audio understanding",
+   "description": "Open audio-language model for speech transcription, audio understanding, and voice-driven tool use",
    "releaseDate": "2025-07-15",
    "lastUpdated": "2025-07-15",
    "status": null,
@@ -62465,12 +62528,12 @@
   },
   {
    "id": "mistral/voxtral-small-24b-2507",
-   "name": "Voxtral Small 24B 2507",
+   "name": "voxtral-small-2507",
    "family": "voxtral-small",
-   "description": "Open audio-language model for speech transcription, audio understanding, and voice-driven tool use",
+   "description": "Voxtral Small is a multimodal model with audio input, combining advanced speech capabilities with strong text performance for transcription, translation, and audio understanding.",
    "releaseDate": "2025-07-15",
    "lastUpdated": "2025-07-15",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 7,
    "providers": [
@@ -62894,14 +62957,14 @@
   },
   {
    "id": "moonshotai/kimi-k2-0905",
-   "name": "Kimi K2 (09/05)",
+   "name": "Kimi K2 Instruct",
    "family": "kimi",
-   "description": "September 2025 Kimi K2 instruction update with a 256K context and improved agentic coding",
+   "description": "Kimi model for long-context chat, coding, and agentic reasoning",
    "releaseDate": "2025-09-05",
    "lastUpdated": "2025-09-05",
    "status": null,
    "openWeights": true,
-   "providerCount": 8,
+   "providerCount": 7,
    "providers": [
     "302ai",
     "helicone",
@@ -62909,8 +62972,7 @@
     "jiekou",
     "novita-ai",
     "obscurify",
-    "opencode",
-    "trustedrouter"
+    "opencode"
    ],
    "pricing": {
     "currency": "USD",
@@ -62959,16 +63021,15 @@
    "id": "moonshotai/kimi-k2-instruct",
    "name": "Kimi K2 Instruct",
    "family": "kimi",
-   "description": "Kimi model for long-context chat, coding, and agentic reasoning",
+   "description": "Non-thinking Kimi K2 MoE instruction model for coding and tool-using agents",
    "releaseDate": "2025-07-11",
    "lastUpdated": "2025-07-11",
    "status": null,
    "openWeights": true,
-   "providerCount": 3,
+   "providerCount": 2,
    "providers": [
     "jiekou",
-    "novita-ai",
-    "trustedrouter"
+    "novita-ai"
    ],
    "pricing": {
     "currency": "USD",
@@ -63015,12 +63076,12 @@
   },
   {
    "id": "moonshotai/kimi-k2-thinking",
-   "name": "Kimi K2 Thinking",
+   "name": "kimi-k2-thinking",
    "family": "kimi",
    "description": "Thinking Kimi model for slower research passes, planning, and hard technical questions",
    "releaseDate": "2025-11-06",
    "lastUpdated": "2025-11-06",
-   "status": null,
+   "status": "deprecated",
    "openWeights": true,
    "providerCount": 10,
    "providers": [
@@ -63080,9 +63141,9 @@
   },
   {
    "id": "moonshotai/kimi-k2.5",
-   "name": "moonshotai/Kimi-K2.5",
+   "name": "Kimi K2.5",
    "family": "kimi",
-   "description": "Kimi multimodal agent model for visual understanding, coding, and planning",
+   "description": "Earlier Kimi frontier model for long-context agents, coding, and multimodal work",
    "releaseDate": "2026-01-27",
    "lastUpdated": "2026-01-27",
    "status": null,
@@ -63235,14 +63296,14 @@
   },
   {
    "id": "moonshotai/kimi-k2.6",
-   "name": "Kimi K2.6",
+   "name": "Kimi-K2.6",
    "family": "kimi",
-   "description": "Multimodal Kimi workhorse for agent loops, coding tasks, and visual context",
+   "description": "Kimi multimodal agent model for visual understanding, coding, and planning",
    "releaseDate": "2026-04-20",
    "lastUpdated": "2026-04-20",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
-   "providerCount": 67,
+   "providerCount": 66,
    "providers": [
     "302ai",
     "abacus",
@@ -63281,7 +63342,6 @@
     "melious",
     "merge-gateway",
     "moark",
-    "moonshotai",
     "moonshotai-cn",
     "nano-gpt",
     "novita-ai",
@@ -63316,7 +63376,7 @@
     "currency": "USD",
     "per": "1M tokens",
     "inputMedian": 0.95,
-    "outputMedian": 4,
+    "outputMedian": 4.0,
     "inputMin": 0,
     "outputMin": 0,
     "cacheReadMedian": 0.16,
@@ -63427,9 +63487,9 @@
    "description": "Coding-focused Kimi model, stronger on long-horizon repo work with less overthinking",
    "releaseDate": "2026-06-12",
    "lastUpdated": "2026-06-12",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
-   "providerCount": 52,
+   "providerCount": 51,
    "providers": [
     "302ai",
     "aihubmix",
@@ -63460,7 +63520,6 @@
     "melious",
     "merge-gateway",
     "moneo",
-    "moonshotai",
     "moonshotai-cn",
     "nano-gpt",
     "novita-ai",
@@ -63488,7 +63547,7 @@
     "currency": "USD",
     "per": "1M tokens",
     "inputMedian": 0.95,
-    "outputMedian": 4,
+    "outputMedian": 4.0,
     "inputMin": 0,
     "outputMin": 0,
     "cacheReadMedian": 0.19,
@@ -63571,20 +63630,18 @@
    "description": "Lower-latency Kimi Code variant for interactive edits and coding-agent loops",
    "releaseDate": "2026-06-12",
    "lastUpdated": "2026-06-12",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
-   "providerCount": 16,
+   "providerCount": 14,
    "providers": [
     "aihubmix",
     "commandcode",
-    "edenai",
     "gmicloud",
     "kimi-code-plan-cn",
     "kimi-code-plan-global",
     "llmgateway",
     "llmgateway-providers",
     "merge-gateway",
-    "moonshotai",
     "moonshotai-cn",
     "nano-gpt",
     "ofox",
@@ -63604,7 +63661,7 @@
     "blendedMedian": 3.425
    },
    "limits": {
-    "contextMax": 262144,
+    "contextMax": 1024000,
     "outputMax": 262144
    },
    "capabilities": {
@@ -63651,7 +63708,7 @@
    "description": "Kimi coding model with more efficient thinking and up to 1M context, available through Kimi Code",
    "releaseDate": "2026-09-11",
    "lastUpdated": "2026-09-11",
-   "status": null,
+   "status": "beta",
    "openWeights": false,
    "providerCount": 9,
    "providers": [
@@ -64073,8 +64130,8 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 2,
-    "outputMedian": 10,
+    "inputMedian": 2.0,
+    "outputMedian": 10.0,
     "inputMin": 0,
     "outputMin": 0,
     "cacheReadMedian": 0.2,
@@ -64202,14 +64259,13 @@
    "lastUpdated": "2026-10-23",
    "status": null,
    "openWeights": true,
-   "providerCount": 20,
+   "providerCount": 19,
    "providers": [
     "302ai",
     "alibaba-cn",
     "amazon-bedrock",
     "cloudflare-ai-gateway",
     "concentrate",
-    "edenai",
     "kilo",
     "kimi-code-plan-cn",
     "kimi-code-plan-global",
@@ -64228,12 +64284,12 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 4,
-    "outputMedian": 20,
+    "inputMedian": 4.0,
+    "outputMedian": 20.0,
     "inputMin": 0,
     "outputMin": 0,
     "cacheReadMedian": 0.2,
-    "cacheWriteMedian": 4.0,
+    "cacheWriteMedian": 4,
     "blendedMedian": 8.0
    },
    "limits": {
@@ -64286,9 +64342,10 @@
    "lastUpdated": "2026-12-22",
    "status": null,
    "openWeights": false,
-   "providerCount": 25,
+   "providerCount": 30,
    "providers": [
     "abacus",
+    "amazon-bedrock",
     "concentrate",
     "edenai",
     "fireworks-ai",
@@ -64301,11 +64358,15 @@
     "moonshotai",
     "moonshotai-cn",
     "nano-gpt",
+    "nebius",
     "ofox",
+    "ollama-cloud",
     "opencode-go",
     "openrouter",
     "orcarouter",
     "requesty",
+    "tencent-token-plan",
+    "tencent-token-plan-intl",
     "tencent-tokenhub",
     "trustedrouter",
     "venice",
@@ -64339,6 +64400,7 @@
      "low",
      "max",
      "medium",
+     "minimal",
      "none",
      "xhigh"
     ]
@@ -68208,6 +68270,72 @@
    },
    "fit": {
     "costTier": "very-low",
+    "capabilityTier": null,
+    "capabilitySource": null,
+    "hasFreeTier": false
+   },
+   "crossChecks": {},
+   "provenance": {
+    "identity": "models_dev",
+    "pricing": "models_dev median across providers",
+    "capabilities": "models_dev"
+   }
+  },
+  {
+   "id": "nano-gpt/bytedance/doubao-seed-2.1-pro",
+   "name": "Doubao Seed 2.1 Pro",
+   "family": "seed",
+   "description": "ByteDance\u2019s Doubao Seed 2.1 Pro supports text, images and video in a 256,000-token context window. It can call tools and reason through multi-step tasks. Available on pay-as-you-go plans only. Zero data retention is unavailable.",
+   "releaseDate": "2026-12-31",
+   "lastUpdated": "2026-12-31",
+   "status": null,
+   "openWeights": false,
+   "providerCount": 1,
+   "providers": [
+    "nano-gpt"
+   ],
+   "pricing": {
+    "currency": "USD",
+    "per": "1M tokens",
+    "inputMedian": 1.2,
+    "outputMedian": 6,
+    "inputMin": 1.2,
+    "outputMin": 6,
+    "cacheReadMedian": 0.24,
+    "cacheWriteMedian": 0.0035,
+    "blendedMedian": 2.4
+   },
+   "limits": {
+    "contextMax": 256000,
+    "outputMax": 256000
+   },
+   "capabilities": {
+    "reasoning": true,
+    "toolCall": true,
+    "structuredOutput": false,
+    "attachment": true,
+    "effortValues": [
+     "high",
+     "low",
+     "max",
+     "medium",
+     "minimal",
+     "none",
+     "xhigh"
+    ]
+   },
+   "modalities": {
+    "input": [
+     "image",
+     "text",
+     "video"
+    ],
+    "output": [
+     "text"
+    ]
+   },
+   "fit": {
+    "costTier": "medium",
     "capabilityTier": null,
     "capabilitySource": null,
     "hasFreeTier": false
@@ -73209,13 +73337,13 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 0.315,
-    "outputMedian": 1.26,
-    "inputMin": 0.315,
-    "outputMin": 1.26,
-    "cacheReadMedian": 0.0315,
+    "inputMedian": 0.1575,
+    "outputMedian": 0.63,
+    "inputMin": 0.1575,
+    "outputMin": 0.63,
+    "cacheReadMedian": 0.0105,
     "cacheWriteMedian": null,
-    "blendedMedian": 0.55125
+    "blendedMedian": 0.275625
    },
    "limits": {
     "contextMax": 1048576,
@@ -73244,7 +73372,7 @@
     ]
    },
    "fit": {
-    "costTier": "low",
+    "costTier": "very-low",
     "capabilityTier": null,
     "capabilitySource": null,
     "hasFreeTier": false
@@ -73272,13 +73400,13 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 0.315,
-    "outputMedian": 1.26,
-    "inputMin": 0.315,
-    "outputMin": 1.26,
-    "cacheReadMedian": 0.0315,
+    "inputMedian": 0.1575,
+    "outputMedian": 0.63,
+    "inputMin": 0.1575,
+    "outputMin": 0.63,
+    "cacheReadMedian": 0.0105,
     "cacheWriteMedian": null,
-    "blendedMedian": 0.55125
+    "blendedMedian": 0.275625
    },
    "limits": {
     "contextMax": 1048576,
@@ -73306,7 +73434,7 @@
     ]
    },
    "fit": {
-    "costTier": "low",
+    "costTier": "very-low",
     "capabilityTier": null,
     "capabilitySource": null,
     "hasFreeTier": false
@@ -79764,7 +79892,7 @@
    "id": "nousresearch/hermes-2-pro-llama-3-8b",
    "name": "Hermes 2 Pro Llama 3 8B",
    "family": "hermes",
-   "description": "Llama 3 fine-tune optimized for function calling, structured JSON responses, and dialogue",
+   "description": "Open Llama instruction model for multilingual chat, reasoning, and coding",
    "releaseDate": "2024-04-30",
    "lastUpdated": "2024-04-30",
    "status": null,
@@ -80396,12 +80524,12 @@
   },
   {
    "id": "nvidia/nemotron-3-super-120b-a12b",
-   "name": "Nemotron 3 Super Free",
-   "family": "nemotron-super-free",
+   "name": "Nemotron 3 Super 120B A12B",
+   "family": "nemotron-super",
    "description": "Nemotron middle tier for collaborative agents and high-volume reasoning workloads",
    "releaseDate": "2026-03-11",
    "lastUpdated": "2026-03-11",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 20,
    "providers": [
@@ -80946,12 +81074,12 @@
   },
   {
    "id": "nvidia/nemotron-nano-12b-v2-vl",
-   "name": "NVIDIA Nemotron Nano 12B v2 VL BF16",
+   "name": "nemotron-nano-v2-12b",
    "family": "nemotron-nano",
-   "description": "Nemotron multimodal model for visual reasoning and agentic AI workflows",
+   "description": "NVIDIA Nemotron Nano v2 12B is a 12-billion-parameter multimodal reasoning model designed for advanced video understanding, document intelligence, and visual reasoning, built with a hybrid Transformer-Mamba architecture for high efficiency and low latency.",
    "releaseDate": "2025-10-28",
    "lastUpdated": "2025-10-28",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 5,
    "providers": [
@@ -81014,12 +81142,12 @@
   },
   {
    "id": "nvidia/nemotron-nano-9b-v2",
-   "name": "NVIDIA Nemotron Nano 9B v2",
+   "name": "Nvidia Nemotron Nano 9B V2",
    "family": "nemotron-nano",
    "description": "Compact Nemotron model for efficient reasoning and deployable AI agents",
    "releaseDate": "2025-08-18",
    "lastUpdated": "2025-08-18",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 4,
    "providers": [
@@ -81472,7 +81600,7 @@
   },
   {
    "id": "openai/gpt-3.5-turbo",
-   "name": "GPT-3.5 Turbo",
+   "name": "GPT-3.5-turbo",
    "family": "gpt",
    "description": "Compact GPT model for low-latency assistance and high-volume workloads",
    "releaseDate": "2023-03-01",
@@ -81867,7 +81995,7 @@
   },
   {
    "id": "openai/gpt-4.1-nano",
-   "name": "OpenAI GPT-4.1 Nano",
+   "name": "GPT-4.1 nano",
    "family": "gpt-nano",
    "description": "Tiny GPT-4.1 option for classification, routing, and very high-volume tasks",
    "releaseDate": "2025-04-14",
@@ -82443,12 +82571,12 @@
   },
   {
    "id": "openai/gpt-4o-mini-transcribe",
-   "name": "GPT-4o Mini Transcribe (Azure)",
+   "name": "GPT-4o mini Transcribe",
    "family": "gpt-transcribe-mini",
    "description": "Speech-to-text model powered by GPT-4o Mini for fast, accurate transcription",
    "releaseDate": "2025-03-20",
    "lastUpdated": "2025-03-20",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 2,
    "providers": [
@@ -82507,12 +82635,12 @@
   },
   {
    "id": "openai/gpt-4o-transcribe",
-   "name": "GPT-4o Transcribe (Azure)",
+   "name": "GPT-4o Transcribe",
    "family": "gpt-transcribe",
    "description": "Speech-to-text model powered by GPT-4o for accurate transcription",
    "releaseDate": "2025-03-20",
    "lastUpdated": "2025-03-20",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 2,
    "providers": [
@@ -82720,12 +82848,12 @@
   },
   {
    "id": "openai/gpt-5-chat-latest",
-   "name": "OpenAI GPT-5 Chat Latest",
+   "name": "GPT-5-Chat",
    "family": "gpt",
    "description": "Chat-tuned GPT model for conversational assistance, writing, and tool workflows",
    "releaseDate": "2025-08-07",
    "lastUpdated": "2025-08-07",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 3,
    "providers": [
@@ -82782,11 +82910,45 @@
     "identity": "models_dev",
     "pricing": "models_dev median across providers",
     "capabilities": "models_dev"
+   },
+   "arena": {
+    "source": "lmarena",
+    "license": "CC-BY-4.0",
+    "scores": [
+     {
+      "subset": "text_style_control",
+      "category": "overall",
+      "modelName": "GPT-5 Chat",
+      "arenaModelName": "GPT-5 Chat",
+      "organization": "openai",
+      "effort": null,
+      "score": 1426.6075142780592,
+      "scoreLower": 1422.2984705392919,
+      "scoreUpper": 1430.9165580168265,
+      "count": 31013.0,
+      "rank": 134,
+      "publishDate": "2026-12-28"
+     },
+     {
+      "subset": "text_style_control",
+      "category": "coding",
+      "modelName": "GPT-5 Chat",
+      "arenaModelName": "GPT-5 Chat",
+      "organization": "openai",
+      "effort": null,
+      "score": 1461.237714112761,
+      "scoreLower": 1453.3652064662804,
+      "scoreUpper": 1469.1102217592418,
+      "count": 5956.0,
+      "rank": 156,
+      "publishDate": "2026-12-28"
+     }
+    ]
    }
   },
   {
    "id": "openai/gpt-5-codex",
-   "name": "GPT-5-Codex",
+   "name": "GPT-5 Codex",
    "family": "gpt-codex",
    "description": "Coding-optimized GPT model for repository edits, reviews, and agentic software work",
    "releaseDate": "2025-09-15",
@@ -83472,12 +83634,12 @@
   },
   {
    "id": "openai/gpt-5.1-chat-latest",
-   "name": "OpenAI GPT-5.1 Chat",
+   "name": "GPT-5.1-Instant",
    "family": "gpt",
    "description": "Chat-tuned GPT-5.1 for polished assistants, writing, and product conversations",
    "releaseDate": "2025-11-13",
    "lastUpdated": "2025-11-13",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 4,
    "providers": [
@@ -83541,9 +83703,9 @@
   },
   {
    "id": "openai/gpt-5.1-codex",
-   "name": "GPT-5.1 Codex",
+   "name": "GPT-5.1-Codex",
    "family": "gpt-codex",
-   "description": "Codex GPT for repository edits, code review, and practical software agents",
+   "description": "Coding-optimized GPT model for repository edits, reviews, and agentic software work",
    "releaseDate": "2025-11-13",
    "lastUpdated": "2025-11-13",
    "status": null,
@@ -83647,12 +83809,12 @@
   },
   {
    "id": "openai/gpt-5.1-codex-max",
-   "name": "GPT-5.1 Codex Max",
+   "name": "GPT-5.1-Codex-Max",
    "family": "gpt-codex",
    "description": "Coding-optimized GPT model for repository edits, reviews, and agentic software work",
    "releaseDate": "2025-11-13",
    "lastUpdated": "2025-11-13",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 10,
    "providers": [
@@ -83732,7 +83894,7 @@
   },
   {
    "id": "openai/gpt-5.1-codex-mini",
-   "name": "GPT-5.1 Codex mini",
+   "name": "GPT-5.1-Codex-Mini",
    "family": "gpt-codex-mini",
    "description": "Coding-optimized GPT model for repository edits, reviews, and agentic software work",
    "releaseDate": "2025-11-13",
@@ -84024,12 +84186,12 @@
   },
   {
    "id": "openai/gpt-5.2-chat-latest",
-   "name": "gpt-5.2-chat-latest",
+   "name": "GPT-5.2-Instant",
    "family": "gpt",
    "description": "Chat-tuned GPT model for conversational assistance, writing, and tool workflows",
    "releaseDate": "2025-12-11",
    "lastUpdated": "2025-12-11",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 3,
    "providers": [
@@ -84092,9 +84254,9 @@
   },
   {
    "id": "openai/gpt-5.2-codex",
-   "name": "GPT-5.2 Codex",
+   "name": "GPT-5.2-Codex",
    "family": "gpt-codex",
-   "description": "Code-specialist GPT for repository edits, reviews, and long-running software agents",
+   "description": "Coding-optimized GPT model for repository edits, reviews, and agentic software work",
    "releaseDate": "2025-12-11",
    "lastUpdated": "2025-12-11",
    "status": null,
@@ -84286,12 +84448,12 @@
   },
   {
    "id": "openai/gpt-5.3-chat-latest",
-   "name": "GPT-5.3 Chat (latest)",
+   "name": "GPT-5.3-Instant",
    "family": "gpt",
    "description": "Chat-tuned GPT model for conversational assistance, writing, and tool workflows",
    "releaseDate": "2026-03-03",
    "lastUpdated": "2026-03-03",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 3,
    "providers": [
@@ -84459,7 +84621,7 @@
   },
   {
    "id": "openai/gpt-5.3-codex-spark",
-   "name": "GPT-5.3 Codex Spark",
+   "name": "GPT-5.3-Codex-Spark",
    "family": "gpt-codex-spark",
    "description": "Coding-optimized GPT model for repository edits, reviews, and agentic software work",
    "releaseDate": "2026-02-05",
@@ -85412,12 +85574,12 @@
   },
   {
    "id": "openai/gpt-5.5-instant",
-   "name": "GPT Chat Latest",
+   "name": "Chat Latest (GPT-5.5 Instant)",
    "family": "gpt",
    "description": "Compact GPT model for low-latency assistance and high-volume workloads",
    "releaseDate": "2026-05-05",
    "lastUpdated": "2026-05-28",
-   "status": "beta",
+   "status": null,
    "openWeights": false,
    "providerCount": 3,
    "providers": [
@@ -85551,7 +85713,7 @@
     "outputMedian": 180.0,
     "inputMin": 15.45,
     "outputMin": 92.7,
-    "cacheReadMedian": 16.5,
+    "cacheReadMedian": 30.0,
     "cacheWriteMedian": 30.0,
     "blendedMedian": 67.5
    },
@@ -85859,7 +86021,7 @@
   },
   {
    "id": "openai/gpt-5.6-sol",
-   "name": "GPT-5.6",
+   "name": "GPT-5.6 Sol",
    "family": "gpt-sol",
    "description": "Frontier GPT-5.6 model for complex professional work, coding, and agentic workflows",
    "releaseDate": "2026-07-09",
@@ -86440,7 +86602,7 @@
   },
   {
    "id": "openai/gpt-6-astra-fast",
-   "name": "GPT-6 Astra Fast",
+   "name": "GPT-6 Astra (Fast)",
    "family": "gpt-astra",
    "description": "Fast variant of GPT-6 Astra for low-latency assistance and high-volume workloads.",
    "releaseDate": "2026-09-04",
@@ -86584,7 +86746,7 @@
    "lastUpdated": "2026-09-22",
    "status": null,
    "openWeights": false,
-   "providerCount": 63,
+   "providerCount": 64,
    "providers": [
     "302ai",
     "abacus",
@@ -86612,6 +86774,7 @@
     "github-copilot",
     "gitlab",
     "infer",
+    "inferall",
     "iteracompute",
     "kenari",
     "kilo",
@@ -87884,13 +88047,14 @@
    "lastUpdated": "2026-11-17",
    "status": null,
    "openWeights": false,
-   "providerCount": 42,
+   "providerCount": 44,
    "providers": [
     "302ai",
     "abacus",
     "aigrow",
     "aihubmix",
     "amazon-bedrock",
+    "apiko",
     "azure",
     "azure-cognitive-services",
     "cloudflare-ai-gateway",
@@ -87903,6 +88067,7 @@
     "fastrouter",
     "github-copilot",
     "infer",
+    "inferall",
     "kenari",
     "kilo",
     "kunavo",
@@ -87934,8 +88099,8 @@
     "per": "1M tokens",
     "inputMedian": 2.0,
     "outputMedian": 10.0,
-    "inputMin": 0.24,
-    "outputMin": 0.89,
+    "inputMin": 0.1125,
+    "outputMin": 0.5625,
     "cacheReadMedian": 0.1,
     "cacheWriteMedian": 2.5,
     "blendedMedian": 4.0
@@ -88135,13 +88300,14 @@
    "lastUpdated": "2026-12-11",
    "status": null,
    "openWeights": false,
-   "providerCount": 35,
+   "providerCount": 36,
    "providers": [
     "302ai",
     "abacus",
     "aigrow",
     "aihubmix",
     "amazon-bedrock",
+    "apiko",
     "azure",
     "azure-cognitive-services",
     "cloudflare-ai-gateway",
@@ -88176,9 +88342,9 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 8.0,
-    "outputMedian": 40.0,
-    "inputMin": 0.95,
+    "inputMedian": 8,
+    "outputMedian": 40,
+    "inputMin": 0.8,
     "outputMin": 3.54,
     "cacheReadMedian": 0.4,
     "cacheWriteMedian": 10,
@@ -88389,9 +88555,9 @@
   },
   {
    "id": "openai/gpt-audio",
-   "name": "GPT Audio",
+   "name": "GPT-Audio",
    "family": "gpt-audio",
-   "description": "Audio model for speech input and output with the Chat Completions API",
+   "description": "Speech generation model for controllable voice, narration, and audio delivery",
    "releaseDate": "2025-08-28",
    "lastUpdated": "2025-08-28",
    "status": null,
@@ -88461,9 +88627,9 @@
   },
   {
    "id": "openai/gpt-audio-mini",
-   "name": "GPT Audio Mini",
+   "name": "GPT-Audio Mini",
    "family": "gpt-audio-mini",
-   "description": "Cost-efficient audio model for speech input and output with the Chat Completions API",
+   "description": "Speech generation model for controllable voice, narration, and audio delivery",
    "releaseDate": "2025-10-06",
    "lastUpdated": "2025-10-06",
    "status": null,
@@ -88533,12 +88699,12 @@
   },
   {
    "id": "openai/gpt-image-1",
-   "name": "GPT Image 1",
+   "name": "GPT-Image-1",
    "family": "gpt-image",
-   "description": "Image model for prompt-driven generation, editing, and visual design workflows",
+   "description": "OpenAI image model for production generation, edits, and brand-safe visual workflows",
    "releaseDate": "2025-04-24",
    "lastUpdated": "2025-04-24",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 2,
    "providers": [
@@ -88591,12 +88757,12 @@
   },
   {
    "id": "openai/gpt-image-1-mini",
-   "name": "GPT-Image-1 Mini",
+   "name": "GPT-Image-1-Mini",
    "family": "gpt-image-mini",
    "description": "Cost-efficient GPT Image 1 variant for image generation and editing",
    "releaseDate": "2025-10-06",
    "lastUpdated": "2025-10-06",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 3,
    "providers": [
@@ -88650,12 +88816,12 @@
   },
   {
    "id": "openai/gpt-image-1.5",
-   "name": "GPT-Image-1.5",
+   "name": "gpt-image-1.5",
    "family": "gpt-image",
    "description": "Image model for prompt-driven generation, editing, and visual design workflows",
    "releaseDate": "2025-11-25",
    "lastUpdated": "2025-11-25",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 4,
    "providers": [
@@ -89080,7 +89246,7 @@
   },
   {
    "id": "openai/gpt-live-transcribe",
-   "name": "GPT Live Transcribe (Azure)",
+   "name": "GPT Live Transcribe (OpenAI)",
    "family": "gpt-transcribe",
    "description": "Low-latency streaming speech-to-text model with keyword and language hints",
    "releaseDate": "2026-07-28",
@@ -89140,7 +89306,7 @@
    "id": "openai/gpt-oss-120b",
    "name": "GPT OSS 120B",
    "family": "gpt-oss",
-   "description": "Open-weight GPT model for self-hosted reasoning and instruction-following workloads",
+   "description": "Open GPT reasoning model for self-hosted agents and controllable deployments",
    "releaseDate": "2025-08-05",
    "lastUpdated": "2025-08-05",
    "status": null,
@@ -89325,7 +89491,7 @@
    "id": "openai/gpt-oss-20b",
    "name": "GPT OSS 20B",
    "family": "gpt-oss",
-   "description": "Open-weight GPT model for self-hosted reasoning and instruction-following workloads",
+   "description": "Open GPT reasoning model for self-hosted agents and controllable deployments",
    "releaseDate": "2025-08-05",
    "lastUpdated": "2025-08-05",
    "status": null,
@@ -89531,7 +89697,7 @@
   },
   {
    "id": "openai/gpt-oss-safeguard-20b",
-   "name": "GPT OSS Safeguard 20B",
+   "name": "gpt-oss-safeguard-20b",
    "family": "gpt-oss-safeguard",
    "description": "Safety model for policy screening, moderation, and risk-aware routing workflows",
    "releaseDate": "2025-10-29",
@@ -89556,13 +89722,13 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 0.074675,
-    "outputMedian": 0.215,
+    "inputMedian": 0.07,
+    "outputMedian": 0.2,
     "inputMin": 0.07,
     "outputMin": 0.2,
-    "cacheReadMedian": 0.09,
+    "cacheReadMedian": 0.064837,
     "cacheWriteMedian": 0,
-    "blendedMedian": 0.109756
+    "blendedMedian": 0.1025
    },
    "limits": {
     "contextMax": 131072,
@@ -89596,8 +89762,8 @@
    },
    "crossChecks": {
     "openrouter": {
-     "inputPer1M": 0.17,
-     "outputPer1M": 0.36,
+     "inputPer1M": 0.07,
+     "outputPer1M": 0.2,
      "context": 131072
     }
    },
@@ -89934,7 +90100,7 @@
   },
   {
    "id": "openai/gpt-transcribe",
-   "name": "GPT Transcribe (Azure)",
+   "name": "GPT Transcribe (OpenAI)",
    "family": "gpt-transcribe",
    "description": "High-accuracy speech-to-text model for audio files and committed Realtime turns",
    "releaseDate": "2026-07-28",
@@ -89992,12 +90158,12 @@
   },
   {
    "id": "openai/o1",
-   "name": "OpenAI: o1",
+   "name": "o1",
    "family": "o",
    "description": "O-series reasoning model for hard analysis, math, coding, and planning",
    "releaseDate": "2024-12-05",
    "lastUpdated": "2024-12-05",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 5,
    "providers": [
@@ -90271,12 +90437,12 @@
   },
   {
    "id": "openai/o3-mini",
-   "name": "OpenAI o3 Mini",
+   "name": "o3-mini",
    "family": "o-mini",
    "description": "Smaller o-series reasoner for economical coding, math, and planning tasks",
    "releaseDate": "2024-12-20",
    "lastUpdated": "2025-01-29",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 7,
    "providers": [
@@ -90407,7 +90573,7 @@
   },
   {
    "id": "openai/o3-pro",
-   "name": "OpenAI o3 Pro",
+   "name": "o3-pro",
    "family": "o-pro",
    "description": "High-effort o3 tier for difficult technical reasoning and careful answers",
    "releaseDate": "2025-06-10",
@@ -90475,12 +90641,12 @@
   },
   {
    "id": "openai/o4-mini",
-   "name": "OpenAI o4 Mini",
+   "name": "o4-mini",
    "family": "o-mini",
    "description": "Fast o-series model for compact reasoning, coding, and tool use",
    "releaseDate": "2025-04-16",
    "lastUpdated": "2025-04-16",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 5,
    "providers": [
@@ -90918,7 +91084,7 @@
    "description": "General-purpose speech recognition model for transcription and translation",
    "releaseDate": "2023-03-01",
    "lastUpdated": "2023-03-01",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 2,
    "providers": [
@@ -90970,7 +91136,7 @@
   },
   {
    "id": "openai/whisper-large-v3",
-   "name": "Whisper large-v3",
+   "name": "Faster Whisper Large v3",
    "family": "whisper",
    "description": "Open Whisper checkpoint for robust multilingual transcription and captioning",
    "releaseDate": "2023-11-06",
@@ -91030,7 +91196,7 @@
   },
   {
    "id": "openai/whisper-large-v3-turbo",
-   "name": "Whisper Large v3 Turbo",
+   "name": "Whisper Large V3 Turbo",
    "family": "whisper",
    "description": "Speech transcription model for accurate audio-to-text and captioning workflows",
    "releaseDate": "2024-10-01",
@@ -96068,23 +96234,23 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 1.8,
-    "outputMedian": 5.75,
-    "inputMin": 1.8,
-    "outputMin": 5.75,
-    "cacheReadMedian": 0.45,
+    "inputMedian": 1.4,
+    "outputMedian": 4.4,
+    "inputMin": 1.4,
+    "outputMin": 4.4,
+    "cacheReadMedian": 0.25998,
     "cacheWriteMedian": null,
-    "blendedMedian": 2.7875
+    "blendedMedian": 2.15
    },
    "limits": {
-    "contextMax": 1048576,
-    "outputMax": 943718
+    "contextMax": 262144,
+    "outputMax": 131072
    },
    "capabilities": {
     "reasoning": true,
     "toolCall": true,
     "structuredOutput": true,
-    "attachment": false,
+    "attachment": true,
     "effortValues": [
      "high",
      "low",
@@ -96093,7 +96259,9 @@
    },
    "modalities": {
     "input": [
-     "text"
+     "image",
+     "text",
+     "video"
     ],
     "output": [
      "text"
@@ -96750,7 +96918,7 @@
   },
   {
    "id": "paperinstruments/ultramarine-1-flash",
-   "name": "Ultramarine 1 Flash",
+   "name": "Ultramarine 1 Flash (legacy -us ID)",
    "family": "ultramarine",
    "description": "Paper Instruments' agentic model for professional knowledge work, RL-trained on GLM-5.3 Flash",
    "releaseDate": "2026-11-12",
@@ -96882,9 +97050,9 @@
   },
   {
    "id": "particle-ai/particle-1",
-   "name": "Particle AI: Particle-1 (free)",
+   "name": "Particle-1",
    "family": "particle",
-   "description": "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering work such as terminal workflows, codebase changes, and data...",
+   "description": "Token-efficient agentic coding model post-trained on DeepSeek V4.1 Flash to finish software engineering tasks with fewer reasoning and tool-call tokens",
    "releaseDate": "2026-10-28",
    "lastUpdated": "2026-10-28",
    "status": null,
@@ -96956,7 +97124,7 @@
   },
   {
    "id": "perceptron/perceptron-mk1",
-   "name": "Perceptron: Perceptron Mk1",
+   "name": "Perceptron Mk1",
    "family": "perceptron-mk",
    "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
    "releaseDate": "2026-05-12",
@@ -97975,13 +98143,13 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 0.03055,
-    "outputMedian": 0.12055,
-    "inputMin": 0.0011,
-    "outputMin": 0.0011,
+    "inputMedian": 0.06,
+    "outputMedian": 0.24,
+    "inputMin": 0.06,
+    "outputMin": 0.24,
     "cacheReadMedian": null,
     "cacheWriteMedian": null,
-    "blendedMedian": 0.05305
+    "blendedMedian": 0.105
    },
    "limits": {
     "contextMax": 262140,
@@ -100270,7 +100438,7 @@
   },
   {
    "id": "prime-intellect/intellect-4",
-   "name": "INTELLECT-4 (Prime Intellect)",
+   "name": "Prime Intellect: INTELLECT-4",
    "family": "intellect",
    "description": "Open-weight 284B-A13B MoE recursive language model from Prime Intellect for long-horizon agentic work, coding, and tool use",
    "releaseDate": "2026-12-18",
@@ -100854,12 +101022,12 @@
   },
   {
    "id": "quiverai/arrow-2",
-   "name": "Arrow 2 (QuiverAI)",
+   "name": "Arrow 2",
    "family": "arrow",
    "description": "Fast SVG generation model for creation, vectorization, editing, and animation",
    "releaseDate": "2026-09-16",
    "lastUpdated": "2026-09-16",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 3,
    "providers": [
@@ -100920,12 +101088,12 @@
   },
   {
    "id": "quiverai/arrow-2-telos",
-   "name": "Arrow 2 Telos (QuiverAI)",
+   "name": "Arrow 2 Telos",
    "family": "arrow",
    "description": "High-fidelity SVG generation model for complex vector work and long-context refinement",
    "releaseDate": "2026-09-16",
    "lastUpdated": "2026-09-16",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 3,
    "providers": [
@@ -101323,12 +101491,12 @@
     "currency": "USD",
     "per": "1M tokens",
     "inputMedian": 0.25,
-    "outputMedian": 1.0,
+    "outputMedian": 0.957167,
     "inputMin": 0,
     "outputMin": 0,
     "cacheReadMedian": 0.04,
     "cacheWriteMedian": null,
-    "blendedMedian": 0.4375
+    "blendedMedian": 0.426792
    },
    "limits": {
     "contextMax": 1048576,
@@ -101609,9 +101777,9 @@
   },
   {
    "id": "rekaai/reka-edge",
-   "name": "Reka Edge",
+   "name": "Reka Edge 2603",
    "family": "reka",
-   "description": "Multimodal model for analyzing text, images, documents, and rich media",
+   "description": "Reka's compact multimodal model for visual understanding and tool use, served directly by Reka.",
    "releaseDate": "2026-03-11",
    "lastUpdated": "2026-03-11",
    "status": null,
@@ -101679,7 +101847,7 @@
    "id": "rekaai/reka-flash-3",
    "name": "Reka Flash 3",
    "family": "reka",
-   "description": "Efficient model for low-latency assistance, extraction, and routine automation",
+   "description": "Reka's 21B reasoning model for chat and coding, served directly by Reka.",
    "releaseDate": "2025-03-10",
    "lastUpdated": "2025-03-10",
    "status": null,
@@ -101743,7 +101911,7 @@
   },
   {
    "id": "relace/relace-apply-3",
-   "name": "Relace: Relace Apply 3",
+   "name": "Relace Apply 3",
    "family": "relace-apply",
    "description": "General-purpose chat model for instruction following, writing, and analysis",
    "releaseDate": "2025-09-26",
@@ -102124,9 +102292,9 @@
   },
   {
    "id": "ricursiveai/ripple-65b-preview",
-   "name": "Ricursive: Ripple 65B Preview",
+   "name": "Ripple 65B Preview",
    "family": null,
-   "description": "Ripple-65B-Preview by ricursiveAI, a 65B model with native tool calling, served in BF16.",
+   "description": "Dense 65B open-weight model pretrained from scratch on 12T tokens and post-trained for agentic coding",
    "releaseDate": "2026-11-04",
    "lastUpdated": "2026-11-04",
    "status": null,
@@ -102469,7 +102637,7 @@
   },
   {
    "id": "sakana/fugu-ultra-v2",
-   "name": "Fugu Ultra v2.0 (Sakana AI)",
+   "name": "Fugu Ultra v2",
    "family": "fugu-ultra",
    "description": "Quality-first multi-agent model for hard research, analysis, and competitions",
    "releaseDate": "2026-09-11",
@@ -102855,7 +103023,7 @@
   },
   {
    "id": "sarvam/sarvam-105b",
-   "name": "Sarvam-105B Conversations",
+   "name": "Sarvam-105B",
    "family": "sarvam",
    "description": "Flagship Indian-language reasoning model for enterprise multilingual applications",
    "releaseDate": "2026-02-18",
@@ -105145,7 +105313,7 @@
    "lastUpdated": "2026-05-29",
    "status": null,
    "openWeights": true,
-   "providerCount": 19,
+   "providerCount": 18,
    "providers": [
     "aihubmix",
     "alibaba-cn",
@@ -105162,7 +105330,6 @@
     "stepfun-ai",
     "stepfun-ai-step-plan",
     "stepfun-step-plan",
-    "trustedrouter",
     "unorouter",
     "vercel",
     "zenmux"
@@ -105326,7 +105493,7 @@
    "lastUpdated": "2026-09-20",
    "status": null,
    "openWeights": true,
-   "providerCount": 18,
+   "providerCount": 17,
    "providers": [
     "aihubmix",
     "commandcode",
@@ -105344,17 +105511,16 @@
     "stepfun",
     "stepfun-ai",
     "tencent-tokenhub",
-    "trustedrouter",
     "vercel"
    ],
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 1,
+    "inputMedian": 1.0,
     "outputMedian": 2.7,
     "inputMin": 0,
     "outputMin": 0,
-    "cacheReadMedian": 0.077,
+    "cacheReadMedian": 0.054,
     "cacheWriteMedian": null,
     "blendedMedian": 1.425
    },
@@ -105758,8 +105924,8 @@
    "name": "SubQ Savant 1.4",
    "family": "subq-savant",
    "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
-   "releaseDate": "2026-12-25",
-   "lastUpdated": "2026-12-25",
+   "releaseDate": "2026-12-02",
+   "lastUpdated": "2026-12-02",
    "status": "beta",
    "openWeights": false,
    "providerCount": 6,
@@ -105827,7 +105993,7 @@
    "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
    "releaseDate": "2026-12-21",
    "lastUpdated": "2026-12-21",
-   "status": null,
+   "status": "beta",
    "openWeights": false,
    "providerCount": 8,
    "providers": [
@@ -105977,12 +106143,12 @@
     "currency": "USD",
     "per": "1M tokens",
     "inputMedian": 0.149,
-    "outputMedian": 1.546,
+    "outputMedian": 1.547,
     "inputMin": 0.149,
-    "outputMin": 1.546,
+    "outputMin": 1.547,
     "cacheReadMedian": 0.037,
     "cacheWriteMedian": null,
-    "blendedMedian": 0.49825
+    "blendedMedian": 0.4985
    },
    "limits": {
     "contextMax": 262144,
@@ -106024,7 +106190,7 @@
   },
   {
    "id": "swiss-ai/apertus-70b",
-   "name": "Apertus 70B Instruct",
+   "name": "Apertus 70B",
    "family": "apertus",
    "description": "Fully open 70B multilingual LLM supporting 1800+ languages with 65K context. Trained on 15T tokens of compliant open data. Apache 2.0, EU AI Act compliant.",
    "releaseDate": "2025-09-02",
@@ -106308,9 +106474,9 @@
   },
   {
    "id": "tencent/hy-mt2-1.8b",
-   "name": "Hy-MT2-1.8B",
+   "name": "Tencent Hy-MT2-Lite",
    "family": "hy-mt",
-   "description": "Hy-MT2-1.8B is a compact 1.8B-parameter translation model from Tencent. It supports 33 language pairs and five Chinese dialect and minority-language pairs, with workflows for structured, delimiter-based, contextual, glossary-based, and style-guided...",
+   "description": "Tencent Hy 1.8B dense fast-thinking translation model covering 33 languages, with support for translation instructions",
    "releaseDate": "2026-05-21",
    "lastUpdated": "2026-05-21",
    "status": null,
@@ -106373,9 +106539,9 @@
   },
   {
    "id": "tencent/hy-mt2-30b-a3b",
-   "name": "Hy-MT2-30B-A3B",
+   "name": "Tencent Hy-MT2-Pro",
    "family": "hy-mt",
-   "description": "Hy-MT2-30B-A3B is Tencent's flagship translation model in the Hy-MT2 family. It supports 33 language pairs and five Chinese dialect and minority-language pairs, with workflows for structured, delimiter-based, contextual, glossary-based, and...",
+   "description": "Tencent Hy 30B-total, 3B-active mixture-of-experts fast-thinking translation model covering 33 languages, with support for translation instructions",
    "releaseDate": "2026-05-21",
    "lastUpdated": "2026-05-21",
    "status": null,
@@ -106438,9 +106604,9 @@
   },
   {
    "id": "tencent/hy-mt2-7b",
-   "name": "Hy-MT2-7B",
+   "name": "Tencent Hy-MT2-Plus",
    "family": "hy-mt",
-   "description": "Hy-MT2-7B is a 7B-parameter translation model from Tencent. It supports 33 language pairs and five Chinese dialect and minority-language pairs, with workflows for structured, delimiter-based, contextual, glossary-based, and style-guided translation.",
+   "description": "Tencent Hy 7B dense fast-thinking translation model covering 33 languages, with support for translation instructions",
    "releaseDate": "2026-05-21",
    "lastUpdated": "2026-05-21",
    "status": null,
@@ -106678,7 +106844,7 @@
    "lastUpdated": "2026-07-06",
    "status": null,
    "openWeights": true,
-   "providerCount": 17,
+   "providerCount": 16,
    "providers": [
     "aihubmix",
     "commandcode",
@@ -106687,7 +106853,6 @@
     "kilo",
     "llmgateway",
     "llmgateway-providers",
-    "nano-gpt",
     "novita-ai",
     "opencode",
     "opencode-go",
@@ -106820,12 +106985,12 @@
   },
   {
    "id": "tencent/hy3-preview",
-   "name": "Hy3 preview Free",
-   "family": "hy-free",
-   "description": "Legacy model retained for compatibility with older integrations",
+   "name": "Hy3 Preview",
+   "family": "hy",
+   "description": "Tencent Hy reasoning model for coding, instruction following, and agent tasks",
    "releaseDate": "2026-04-20",
    "lastUpdated": "2026-04-20",
-   "status": "deprecated",
+   "status": "beta",
    "openWeights": true,
    "providerCount": 2,
    "providers": [
@@ -107069,7 +107234,7 @@
    "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
    "releaseDate": "2026-11-16",
    "lastUpdated": "2026-11-16",
-   "status": "beta",
+   "status": null,
    "openWeights": true,
    "providerCount": 21,
    "providers": [
@@ -107196,7 +107361,7 @@
   },
   {
    "id": "tencent/hy4-preview",
-   "name": "Hy4 preview",
+   "name": "Tencent Hy4 Preview",
    "family": "hy",
    "description": "A next-generation productivity model with significantly enhanced Agent and complex task execution capabilities.",
    "releaseDate": "2026-08-28",
@@ -108789,7 +108954,7 @@
    "description": "Looped MoE reasoning model (26.4B total, 5.4B active with looping) for agentic coding, vision, and knowledge work",
    "releaseDate": "2026-11-20",
    "lastUpdated": "2026-11-20",
-   "status": "beta",
+   "status": null,
    "openWeights": true,
    "providerCount": 22,
    "providers": [
@@ -109001,7 +109166,7 @@
    "description": "Multimodal MoE reasoning model (594B total, 17B active) for agentic coding, vision, and knowledge work",
    "releaseDate": "2026-11-05",
    "lastUpdated": "2026-11-12",
-   "status": null,
+   "status": "beta",
    "openWeights": true,
    "providerCount": 29,
    "providers": [
@@ -118055,7 +118220,7 @@
   },
   {
    "id": "writer/palmyra-x4",
-   "name": "Palmyra X4 (US)",
+   "name": "Palmyra X4",
    "family": "palmyra",
    "description": "Enterprise language model for workflow automation, coding, data analysis, and tool use",
    "releaseDate": "2024-10-09",
@@ -118112,12 +118277,12 @@
   },
   {
    "id": "writer/palmyra-x5",
-   "name": "Palmyra X5",
+   "name": "Writer: Palmyra X5",
    "family": "palmyra",
-   "description": "Reasoning model for deliberate analysis, multi-step problem solving, and tool use",
+   "description": "General-purpose chat model for instruction following, writing, and analysis",
    "releaseDate": "2025-04-28",
    "lastUpdated": "2025-04-28",
-   "status": "deprecated",
+   "status": null,
    "openWeights": false,
    "providerCount": 4,
    "providers": [
@@ -118177,12 +118342,12 @@
   },
   {
    "id": "xai/grok-4-fast-non-reasoning",
-   "name": "xAI Grok 4 Fast Non-Reasoning",
+   "name": "Grok-4-Fast-Non-Reasoning",
    "family": "grok",
    "description": "Fast Grok model for responsive chat, reasoning, and tool-assisted work",
    "releaseDate": "2025-09-19",
    "lastUpdated": "2025-09-19",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 4,
    "providers": [
@@ -118272,12 +118437,12 @@
   },
   {
    "id": "xai/grok-4-fast-reasoning",
-   "name": "xAI: Grok 4 Fast Reasoning",
+   "name": "Grok-4-Fast-Reasoning",
    "family": "grok",
    "description": "Fast Grok model for responsive chat, reasoning, and tool-assisted work",
    "releaseDate": "2025-09-19",
    "lastUpdated": "2025-09-19",
-   "status": null,
+   "status": "deprecated",
    "openWeights": false,
    "providerCount": 3,
    "providers": [
@@ -119225,13 +119390,14 @@
    "lastUpdated": "2026-09-21",
    "status": null,
    "openWeights": false,
-   "providerCount": 44,
+   "providerCount": 45,
    "providers": [
     "302ai",
     "abacus",
     "aigrow",
     "aihubmix",
     "amazon-bedrock",
+    "apiko",
     "azure",
     "azure-cognitive-services",
     "cheapaimodel",
@@ -119275,8 +119441,8 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 2,
-    "outputMedian": 6,
+    "inputMedian": 2.0,
+    "outputMedian": 6.0,
     "inputMin": 0.199588,
     "outputMin": 0.598764,
     "cacheReadMedian": 0.5,
@@ -119905,7 +120071,7 @@
   },
   {
    "id": "xai/grok-tts",
-   "name": "Grok TTS",
+   "name": "Grok Voice TTS 1.0",
    "family": "grok-tts",
    "description": "Convert text into spoken audio with a single API call. The API supports a rich set of expressive voices, inline speech tags for fine-grained delivery control, and output formats from high-fidelity MP3 to telephony-optimized \u03bc-law.",
    "releaseDate": "2026-03-16",
@@ -120076,12 +120242,12 @@
   },
   {
    "id": "xiaomi/mimo-v2-flash",
-   "name": "MiMo V2 Flash Free",
-   "family": "mimo-flash-free",
-   "description": "Legacy model retained for compatibility with older integrations",
+   "name": "XiaomiMiMo/MiMo-V2-Flash",
+   "family": "mimo-flash",
+   "description": "MiMo flash model for fast multimodal assistance and agent workflows",
    "releaseDate": "2025-12-16",
    "lastUpdated": "2026-02-04",
-   "status": "deprecated",
+   "status": null,
    "openWeights": true,
    "providerCount": 2,
    "providers": [
@@ -120378,7 +120544,7 @@
   },
   {
    "id": "xiaomi/mimo-v2.5",
-   "name": "MiMo V2.5 (Free)",
+   "name": "MiMo-V2.5",
    "family": "mimo",
    "description": "Open MiMo model for multimodal coding agents and long-context automation",
    "releaseDate": "2026-04-22",
@@ -120496,7 +120662,7 @@
   },
   {
    "id": "xiaomi/mimo-v2.5-pro",
-   "name": "MiMo V2.5 Pro",
+   "name": "MiMo-V2.5-Pro",
    "family": "mimo-pro",
    "description": "Stronger MiMo Pro tier for multimodal reasoning and coding-agent execution",
    "releaseDate": "2026-04-22",
@@ -121679,13 +121845,13 @@
    "pricing": {
     "currency": "USD",
     "per": "1M tokens",
-    "inputMedian": 0.149447,
-    "outputMedian": 0.9073,
+    "inputMedian": 0.174724,
+    "outputMedian": 1.00365,
     "inputMin": 0.1,
     "outputMin": 0.2911,
     "cacheReadMedian": 0.03,
     "cacheWriteMedian": 0.0,
-    "blendedMedian": 0.33891
+    "blendedMedian": 0.381956
    },
    "limits": {
     "contextMax": 131072,
@@ -122658,7 +122824,7 @@
   },
   {
    "id": "zhipuai/glm-5-turbo",
-   "name": "GLM-5-Turbo",
+   "name": "GLM 5 Turbo",
    "family": "glm-turbo",
    "description": "Faster GLM-5 lane for coding agents that need lower latency",
    "releaseDate": "2026-03-15",
@@ -123667,12 +123833,11 @@
    "lastUpdated": "2026-09-18",
    "status": null,
    "openWeights": true,
-   "providerCount": 17,
+   "providerCount": 16,
    "providers": [
     "alibaba-cn",
     "commandcode",
     "concentrate",
-    "edenai",
     "kilo",
     "llmgateway",
     "merge-gateway",
@@ -123819,7 +123984,7 @@
    "lastUpdated": "2026-11-23",
    "status": null,
    "openWeights": true,
-   "providerCount": 66,
+   "providerCount": 67,
    "providers": [
     "302ai",
     "abacus",
@@ -123835,6 +124000,7 @@
     "byteplus",
     "chutes",
     "concentrate",
+    "coralbricks",
     "cortecs",
     "crossmodel",
     "databricks",
@@ -123896,7 +124062,7 @@
     "inputMin": 0,
     "outputMin": 0,
     "cacheReadMedian": 0.26,
-    "cacheWriteMedian": 0.0,
+    "cacheWriteMedian": 0.14,
     "blendedMedian": 2.15
    },
    "limits": {
